@@ -22,7 +22,7 @@ It replays the **2026 Serie C, Girone F** season, plus Europa's semifinals and f
 - **Team:** next game with date, time and field, directions, calendar, last result and latest round.
 - **Games:** upcoming games and results, for your team or the whole group. Tap a game for earlier meetings.
 - **Table:** the group on the chosen day.
-- **Notices:** a reminder the day before, results and schedule changes, also as phone notifications.
+- **Alerts:** a reminder the day before, results and schedule changes, also as phone notifications.
 - **Settings:** team, language (Italian or English), theme (system, light or dark) and club logos.
 
 It also works offline after the first visit. To install it on Android, open the page in Chrome and choose **Add to Home screen**, then **Install**.

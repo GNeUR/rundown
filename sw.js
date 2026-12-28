@@ -5,7 +5,7 @@
    See the LICENSE file or <https://www.gnu.org/licenses/>.
    SPDX-License-Identifier: GPL-3.0-or-later */
 importScripts('logic.js');
-const VERSION = '0.6.1', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
+const VERSION = '0.7.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
 const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'data/index.json', 'data/2026-serie-c-f.json',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2', 'fonts/big-shoulders-display-latin-900-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'];

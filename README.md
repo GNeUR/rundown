@@ -23,7 +23,7 @@ Il prototipo ripercorre la **Serie C Baseball 2026, Girone F**, con le semifinal
 - **Partite:** quelle in programma e i risultati, della tua squadra o di tutto il girone. Toccando una partita vedi i precedenti in stagione.
 - **Classifica:** la situazione del girone nel giorno scelto.
 - **Avvisi:** promemoria il giorno prima, risultati e cambi di programma, anche come notifiche sul telefono.
-- **Impostazioni:** squadra, lingua (italiano o inglese), tema (sistema, chiaro o scuro) e loghi.
+- **Opzioni:** squadra, lingua (italiano o inglese), tema (sistema, chiaro o scuro) e loghi.
 
 Dopo la prima apertura funziona anche senza connessione.
 
@@ -38,7 +38,7 @@ Dopo la prima apertura funziona anche senza connessione.
 - Nessun account, nessuna pubblicità, nessuna statistica d'uso, nessun cookie.
 - Squadra, lingua e altre preferenze restano sul tuo dispositivo e non vengono inviate a nessuno.
 - Le notifiche sono create dal telefono: nessun server conserva un identificativo del dispositivo.
-- I loghi delle squadre vengono scaricati da `static.wbsc.org`. Come per ogni immagine sul web, quel sito vede l'indirizzo IP di chi la scarica. Puoi spegnerli nelle impostazioni.
+- I loghi delle squadre vengono scaricati da `static.wbsc.org`. Come per ogni immagine sul web, quel sito vede l'indirizzo IP di chi la scarica. Puoi spegnerli nelle opzioni.
 - "Portami lì" e "Aggiungi al calendario" aprono Google Maps e Google Calendar solo quando li tocchi, inviando a Google i dati della partita.
 - Chi ospita la pagina (per esempio GitHub Pages) può registrare gli indirizzi IP dei visitatori, come ogni sito web.
 

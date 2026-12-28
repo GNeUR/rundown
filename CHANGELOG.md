@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - 2026-12-28
+- Settings moved to the bottom bar; team button removed from the top
+- Scores line up, whatever the digits
+- First screen: a single results block with your game on top, then the table
+- English: "Notices" is now "Alerts"
+- The app updates itself when a new version is out
+
 ## 0.6.1 - 2026-12-28
 - During a real season the app only shows the official FIBS table and never works one out
 
