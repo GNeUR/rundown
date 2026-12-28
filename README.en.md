@@ -15,17 +15,18 @@ Rundown is a free app to follow Italian baseball: when your team plays, where, a
 
 ## What the prototype covers
 
-It replays the **2026 Serie C, Girone F** season, plus Europa's semifinals and finals. That season is over: use the arrows at the top to move day by day. It does not show current games.
+It replays the **2026** season of the whole country: **Serie A Gold, Serie A Silver, Serie B and Serie C**, all 19 groups and the playoffs. That season is over: use the arrows at the top to move day by day. It does not show current games.
 
 ## How it works
 
+- **First opening:** choose your team by name, or by league and group.
 - **Team:** next game with date, time and field, directions, calendar, last result and latest round.
-- **Games:** upcoming games and results, for your team or the whole group. Tap a game for earlier meetings.
-- **Table:** the group on the chosen day.
+- **Games:** upcoming games and results, for your team or any league and group. Tap a game for earlier meetings.
+- **Table:** any group on the chosen day. Tap a team to see its season and follow it.
 - **Alerts:** a reminder the day before, results and schedule changes, also as phone notifications.
 - **Settings:** team, language (Italian or English), theme (system, light or dark) and club logos.
 
-It also works offline after the first visit. To install it on Android, open the page in Chrome and choose **Add to Home screen**, then **Install**.
+After the first visit, your team's league also works offline. To install it on Android, open the page in Chrome and choose **Add to Home screen**, then **Install**.
 
 ## Privacy
 

@@ -4,7 +4,7 @@ Source: FIBS, Federazione Italiana Baseball Softball, https://www.fibs.it
 License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
-Changes: only the games of one group and one team's playoffs were selected; team and field names were
-shortened; the days on which playoff games become visible in the season replay are approximate.
+Changes: team names were shortened and field names tidied; two cancelled games dated after the end of the
+season were left out; the days on which playoff games become visible in the season replay are approximate.
 The data is NOT covered by the GPL license of the program and may not be used commercially.
 FIBS does not endorse this project.

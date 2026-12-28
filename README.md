@@ -15,17 +15,18 @@ Rundown è un'app gratuita per seguire il baseball italiano: quando gioca la tua
 
 ## Cosa contiene il prototipo
 
-Il prototipo ripercorre la **Serie C Baseball 2026, Girone F**, con le semifinali e le finali dell'Europa. La stagione è finita: con le frecce in alto si avanza giorno per giorno, come se fosse in corso. Non mostra partite attuali.
+Il prototipo ripercorre la stagione **2026** di tutta Italia: **Serie A Gold, Serie A Silver, Serie B e Serie C**, con tutti i 19 gironi e le fasi finali. La stagione è finita: con le frecce in alto si avanza giorno per giorno, come se fosse in corso. Non mostra partite attuali.
 
 ## Come funziona
 
+- **Prima apertura:** scegli la tua squadra, cercandola per nome oppure per serie e girone.
 - **Squadra:** la prossima partita con data, ora e campo, le indicazioni stradali, l'aggiunta al calendario, l'ultimo risultato e l'ultima giornata.
-- **Partite:** quelle in programma e i risultati, della tua squadra o di tutto il girone. Toccando una partita vedi i precedenti in stagione.
-- **Classifica:** la situazione del girone nel giorno scelto.
+- **Partite:** quelle in programma e i risultati, della tua squadra o di qualsiasi serie e girone. Toccando una partita vedi i precedenti in stagione.
+- **Classifica:** la situazione di ogni girone nel giorno scelto. Toccando una squadra vedi la sua stagione e puoi iniziare a seguirla.
 - **Avvisi:** promemoria il giorno prima, risultati e cambi di programma, anche come notifiche sul telefono.
 - **Opzioni:** squadra, lingua (italiano o inglese), tema (sistema, chiaro o scuro) e loghi.
 
-Dopo la prima apertura funziona anche senza connessione.
+Dopo la prima apertura la serie della tua squadra si vede anche senza connessione.
 
 ## Installazione su Android
 

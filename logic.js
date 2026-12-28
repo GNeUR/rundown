@@ -27,6 +27,7 @@
   }
 
   const has = (g, t) => g.away === t || g.home === t;
+  const inGroup = (comp, id) => { const g = comp.groups.find(x => x.id === id), k = new Set(g ? g.teams : []); return x => x.phase === 'regular' && (k.has(x.away) || k.has(x.home)); };
   const teamGames = (games, t) => games.filter(g => has(g, t));
   const nextGame = (games, t, today) => teamGames(games, t).find(g => g.status === 'scheduled' && g.date >= today);
   const lastGame = (games, t) => teamGames(games, t).filter(g => g.score && g.status !== 'scheduled').pop();
@@ -36,21 +37,22 @@
     return mine > theirs ? 'W' : mine < theirs ? 'L' : null;
   };
 
-  function standings(comp, games, replay) {
-    // Real season, or season over: the official table exactly as published on fibs.it.
+  function standings(comp, games, groupId, replay) {
+    // Real season, or group phase over: the official table exactly as published on fibs.it.
     // Only the replay of past days works a table out, because FIBS does not publish past ones.
-    if (!replay) return Object.assign((comp.official_standings || []).slice(), { official: true });
-    const reg = games.filter(g => g.phase === 'regular');
-    if (comp.official_standings && reg.length && reg.every(g => g.status !== 'scheduled'))
-      return Object.assign(comp.official_standings.slice(), { official: true });
-    const rows = comp.group_teams.map(t => {
-      const all = teamGames(games, t).filter(g => g.phase === 'regular');
-      const res = all.map(g => outcome(g, t)).filter(Boolean);
+    const group = comp.groups.find(g => g.id === groupId);
+    if (!group) return [];
+    if (!replay) return Object.assign((group.table || []).slice(), { official: true });
+    const reg = games.filter(inGroup(comp, groupId));
+    if (group.table && reg.length && reg.every(g => g.status !== 'scheduled'))
+      return Object.assign(group.table.slice(), { official: true });
+    const rows = group.teams.map(t => {
+      const res = teamGames(reg, t).map(g => outcome(g, t)).filter(Boolean);
       const w = res.filter(r => r === 'W').length, l = res.length - w;
-      return { team: t, w, l, pct: res.length ? w / res.length : 0, last: res.slice(-5) };
+      return { team: t, w, l, pct: res.length ? w / res.length : 0 };
     }).sort((a, b) => b.pct - a.pct || b.w - a.w || a.team.localeCompare(b.team));
     const top = rows[0];
-    rows.forEach(r => { r.gb = ((top.w - r.w) + (r.l - top.l)) / 2; });
+    rows.forEach((r, i) => { r.pos = i && r.pct === rows[i - 1].pct && r.w === rows[i - 1].w ? rows[i - 1].pos : i + 1; r.gb = ((top.w - r.w) + (r.l - top.l)) / 2; });
     return rows;
   }
 
@@ -64,7 +66,7 @@
         out.push({ id: g.id + ':soon', kind: 'soon', day: addDays(g.date, -1), game: g });
       if (g.score && g.status !== 'scheduled' && (replay || d >= -7))
         out.push({ id: g.id + ':result', kind: 'result', day: replay ? addDays(g.date, 1) : today, game: g });
-      if (g.status === 'cancelled' && (replay || d >= -7))
+      if ((g.status === 'cancelled' || g.status === 'postponed') && (replay || d >= -7))
         out.push({ id: g.id + ':cancelled', kind: 'cancelled', day: replay ? addDays(g.date, 1) : today, game: g });
       const old = seenGames && seenGames[g.id], now = stamp(g);
       if (old && old !== now && g.status === 'scheduled')
@@ -72,6 +74,8 @@
     }
     return out.sort((a, b) => b.day.localeCompare(a.day) || b.game.id.localeCompare(a.game.id));
   }
+  // Some fields are published with just the name of the town.
+  const placeText = v => v.name.replace(/\W/g, '') === v.town.replace(/\W/g, '') ? v.town : `${v.name}, ${v.town}`;
   const stamp = g => [g.date, g.time || '', g.venue].join('|');
   const stamps = games => Object.fromEntries(games.map(g => [g.id, stamp(g)]));
 
@@ -80,16 +84,16 @@
     const vs = `${T(g.away)} @ ${T(g.home)}`;
     const when = new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(g.date)));
     const hour = g.time || (it ? 'dopo gara 1' : 'after game 1');
-    const place = `${v.name}, ${v.town}`;
+    const place = placeText(v);
     if (n.kind === 'result') {
       const r = outcome(g, team), s = `${T(g.away)} ${g.score[0]} - ${g.score[1]} ${T(g.home)}`;
       const title = r === 'W' ? (it ? `Vittoria ${T(team)}!` : `${T(team)} win!`) : r === 'L' ? (it ? `Sconfitta ${T(team)}` : `${T(team)} lose`) : (it ? 'Partita interrotta' : 'Game stopped');
       return { title, body: s + (g.note ? ` (${g.note[lang]})` : '') };
     }
-    if (n.kind === 'cancelled') return { title: it ? 'Partita non disputata' : 'Game not played', body: `${vs}, ${when}` };
+    if (n.kind === 'cancelled') return { title: g.status === 'postponed' ? (it ? 'Partita rinviata' : 'Game postponed') : (it ? 'Partita non disputata' : 'Game not played'), body: `${vs}, ${when}${g.note ? ` (${g.note[lang]})` : ''}` };
     if (n.kind === 'moved') return { title: it ? 'Partita cambiata' : 'Game changed', body: `${vs}: ${when}, ${hour}. ${place}` };
     return { title: vs, body: `${when}, ${hour}. ${place}` };
   }
 
-  root.Logic = { addDays, daysBetween, localToday, seasonAt, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, stamps, has };
+  root.Logic = { addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -5,8 +5,8 @@
    See the LICENSE file or <https://www.gnu.org/licenses/>.
    SPDX-License-Identifier: GPL-3.0-or-later */
 importScripts('logic.js');
-const VERSION = '0.8.1', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
-const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'data/index.json', 'data/2026-serie-c-f.json',
+const VERSION = '0.9.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
+const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'data/index.json',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2', 'fonts/big-shoulders-display-latin-900-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'];
 
@@ -57,7 +57,7 @@ async function check() {
   const prefs = await load('prefs'), index = await getJSON('data/index.json');
   if (!prefs || !prefs.notify || !index || index.mode !== 'live') return;
   const seen = (await load('seen')) || {}, today = Logic.localToday();
-  for (const entry of index.competitions) {
+  for (const entry of index.competitions.filter(c => c.id === prefs.league)) {
     const comp = await getJSON(entry.file);
     if (!comp || !comp.teams[prefs.team]) continue;
     const games = Logic.seasonAt(comp, today, false), old = seen[comp.id] || { ids: [], games: {} };

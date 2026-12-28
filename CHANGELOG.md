@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 - 2026-12-29
+- The whole of Italy: Serie A Gold, Serie A Silver, Serie B and Serie C 2026, 19 groups, 138 teams in the tables, playoffs included
+- First opening asks for your team; search by name, or browse by league and group
+- Games and Table can show any league and group, not only yours
+- Tap a team in a table to see its season, and follow it from there
+- Postponed games, extra innings and forfeits are shown as such
+- Only the league you are looking at is downloaded
+
 ## 0.8.1 - 2026-12-28
 - Version and update status moved to the bottom of the settings, in small type
 
