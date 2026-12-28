@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 - 2026-12-28
+- Version and update status moved to the bottom of the settings, in small type
+
 ## 0.8.0 - 2026-12-28
 - Settings show the version in use and whether it is the latest, with an Update button when it is not
 
