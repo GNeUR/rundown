@@ -1,0 +1,56 @@
+# Checks whether fibs.it answers requests made from GitHub.
+# Runs only when started by hand. It reads three pages once and saves nothing.
+name: FIBS check
+on: workflow_dispatch
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask fibs.it
+        shell: python
+        run: |
+          import os, time, urllib.error, urllib.request, urllib.robotparser
+
+          SITE = 'https://www.fibs.it'
+          EVENT = SITE + '/it/events/2026-serie-c-baseball-2026/'
+          AGENT = 'Rundown/0.7 (non-commercial fan app)'
+
+          def get(url):
+              request = urllib.request.Request(url, headers={'User-Agent': AGENT})
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as reply:
+                      return reply.status, reply.read().decode('utf-8', 'replace')
+              except urllib.error.HTTPError as error:
+                  return error.code, ''
+              except Exception as error:
+                  return type(error).__name__, ''
+
+          lines = ['| Page | Answer | Result |', '| --- | --- | --- |']
+          good = 0
+          status, text = get(SITE + '/robots.txt')
+          rules = urllib.robotparser.RobotFileParser()
+          rules.parse(text.splitlines() if status == 200 else [])
+          lines.append(f'| robots.txt | {status} | {"rules read" if status == 200 else "no rules read"} |')
+
+          for page, word in (('calendars', 'box-score/'), ('standings', 'EBC')):
+              time.sleep(5)
+              if status == 200 and not rules.can_fetch(AGENT, EVENT + page):
+                  lines.append(f'| {page} | not asked | the site rules do not allow it |')
+                  continue
+              code, html = get(EVENT + page)
+              if code == 200 and word in html:
+                  good += 1
+                  result = 'OK, data found'
+              elif code == 200:
+                  result = 'page received, but without the data'
+              else:
+                  result = 'refused or not reachable'
+              lines.append(f'| {page} | {code} | {result} |')
+
+          verdict = 'YES: fibs.it answers GitHub.' if good == 2 else 'NO: automatic updates from GitHub will not work this way.'
+          report = '\n'.join(['## ' + verdict, '', *lines, ''])
+          print(report)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write(report)
