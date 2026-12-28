@@ -5,7 +5,7 @@
    See the LICENSE file or <https://www.gnu.org/licenses/>.
    SPDX-License-Identifier: GPL-3.0-or-later */
 importScripts('logic.js');
-const VERSION = '0.7.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
+const VERSION = '0.8.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
 const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'data/index.json', 'data/2026-serie-c-f.json',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2', 'fonts/big-shoulders-display-latin-900-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'];
@@ -32,6 +32,7 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
+  if (e.request.url.endsWith('/version.json')) return; // always asked to the network, never from the saved copy
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith((async () => {
     const cache = await caches.open(SHELL);

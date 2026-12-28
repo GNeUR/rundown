@@ -7,7 +7,7 @@
 {
 const L = Logic, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const VERSION = '0.7.0';
+const VERSION = '0.8.0';
 
 const TXT = {
   it: { home: 'Squadra', games: 'Partite', table: 'Classifica', news: 'Avvisi', settings: 'Opzioni', replay: 'Prova con la stagione 2026', prev: 'Giorno precedente', next: 'Giorno successivo', goGame: 'Vai alla prossima partita',
@@ -16,14 +16,14 @@ const TXT = {
     mine: 'La mia squadra', all: 'Tutto il girone', played: 'Risultati', coming: 'In programma', round: 'Ultima giornata', allRes: 'Tutti i risultati', noPlayed: 'Nessun risultato ancora.', theme: 'Tema', system: 'Sistema', light: 'Chiaro', dark: 'Scuro', after1: 'dopo gara 1', regular: 'Stagione regolare', semi: 'Semifinali', final: 'Finali', w: 'V', l: 'P', pct: 'Media', gb: 'Dist.', gbTip: 'V vinte, P perse. Dist.: partite di distacco dalla prima. Le partite interrotte non contano.',
     h2h: 'Precedenti in stagione', noH2h: 'Nessun precedente in questa stagione.', close: 'Chiudi', choose: 'Scegli la tua squadra', lang: 'Lingua', nTitle: 'Notifiche sul telefono', soon: 'Partita in arrivo (il giorno prima)', result: 'Risultato finale', moved: 'Rinvii e cambi di orario o campo',
     nOn: 'Attiva le notifiche', nTest: 'Invia una notifica di prova', nInstall: 'Le notifiche funzionano quando l’app è installata sul telefono. Qui le vedi come messaggi in basso.', nDenied: 'Le notifiche sono bloccate. Riattivale nelle impostazioni del telefono, alla voce Rundown.', nReplay: 'In questa prova arrivano quando avanzi di giorno. Con la stagione vera, il telefono controlla da solo circa due volte al giorno.', nLive: 'Il telefono controlla da solo circa due volte al giorno, anche con l’app chiusa.', nNoBg: 'Questo browser non controlla in background: gli avvisi arrivano quando apri l’app.',
-    testT: 'Rundown è pronta', testB: 'Le notifiche funzionano su questo telefono.', empty: 'Ancora nessun avviso. Il primo arriva il giorno prima della partita.', about: 'Informazioni', aboutT: 'App gratuita per appassionati, senza pubblicità e senza account. La squadra scelta resta su questo telefono. Prototipo fatto da appassionati: non è un’app ufficiale e non è legata alla FIBS né alle società. I dati possono contenere errori: fa fede il sito FIBS.', src: 'Dati: fibs.it, aggiornati al', fail: 'Dati non disponibili. Controlla la connessione e riapri l’app.' },
+    testT: 'Rundown è pronta', testB: 'Le notifiche funzionano su questo telefono.', empty: 'Ancora nessun avviso. Il primo arriva il giorno prima della partita.', ver: 'Versione', vLatest: 'È la più recente', vNew: 'È uscita la', vCheck: 'Controllo aggiornamenti…', vOff: 'Senza connessione non posso controllare se è la più recente', vGo: 'Aggiorna', vWait: 'Aggiornamento…', about: 'Informazioni', aboutT: 'App gratuita per appassionati, senza pubblicità e senza account. La squadra scelta resta su questo telefono. Prototipo fatto da appassionati: non è un’app ufficiale e non è legata alla FIBS né alle società. I dati possono contenere errori: fa fede il sito FIBS.', src: 'Dati: fibs.it, aggiornati al', fail: 'Dati non disponibili. Controlla la connessione e riapri l’app.' },
   en: { home: 'Team', games: 'Games', table: 'Table', news: 'Alerts', settings: 'Settings', replay: 'Trying it on the 2026 season', prev: 'Previous day', next: 'Next day', goGame: 'Go to next game',
     today: 'today', tomorrow: 'tomorrow', inDays: n => `in ${n} days`, go: 'Take me there', cal: 'Add to calendar', last: 'Last result', myTeam: 'Your team', change: 'Change', full: 'Full table', win: 'Win', loss: 'Loss', stopped: 'Stopped', off: 'Not played',
     then: 'Coming up', noNext: 'No games scheduled', noNextTip: 'The new schedule will appear here once it is out.', tabCalc: 'Only for this replay: table rebuilt from the FIBS results up to this day.', tabOff: 'Official table, as published on fibs.it.', logos: 'Club logos', logosT: 'They are downloaded from static.wbsc.org, the site behind the FIBS pages. Turn them off and the app contacts no outside site.', site: 'Open the official FIBS schedule', noLast: 'The season has not started yet.', place: (n, g) => `No. ${n} in ${g}`, record: (w, l) => `${w} won, ${l} lost`,
     mine: 'My team', all: 'Whole group', played: 'Results', coming: 'Upcoming', round: 'Latest round', allRes: 'All results', noPlayed: 'No results yet.', theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark', after1: 'after game 1', regular: 'Regular season', semi: 'Semifinals', final: 'Finals', w: 'W', l: 'L', pct: 'Pct', gb: 'GB', gbTip: 'W won, L lost. GB: games behind the leader. Stopped games do not count.',
     h2h: 'Earlier this season', noH2h: 'They have not met yet this season.', close: 'Close', choose: 'Choose your team', lang: 'Language', nTitle: 'Phone notifications', soon: 'Upcoming game (the day before)', result: 'Final score', moved: 'Postponements, time or field changes',
     nOn: 'Turn on notifications', nTest: 'Send a test notification', nInstall: 'Notifications work once the app is installed on your phone. Here they show as messages at the bottom.', nDenied: 'Notifications are blocked. Turn them back on in your phone settings, under Rundown.', nReplay: 'In this trial they arrive as you move forward a day. In a real season, the phone checks by itself about twice a day.', nLive: 'The phone checks by itself about twice a day, even with the app closed.', nNoBg: 'This browser does not check in the background: alerts arrive when you open the app.',
-    testT: 'Rundown is ready', testB: 'Notifications work on this phone.', empty: 'No alerts yet. The first one arrives the day before a game.', about: 'About', aboutT: 'A free app for fans, with no ads and no account. Your team stays on this phone. A prototype made by fans: it is not official and has no ties to FIBS or the clubs. Data may contain errors: the FIBS site is the reference.', src: 'Data: fibs.it, updated', fail: 'Data is not available. Check your connection and reopen the app.' }
+    testT: 'Rundown is ready', testB: 'Notifications work on this phone.', empty: 'No alerts yet. The first one arrives the day before a game.', ver: 'Version', vLatest: 'This is the latest', vNew: 'Now available:', vCheck: 'Checking for updates…', vOff: 'Offline, so it can’t check whether this is the latest', vGo: 'Update', vWait: 'Updating…', about: 'About', aboutT: 'A free app for fans, with no ads and no account. Your team stays on this phone. A prototype made by fans: it is not official and has no ties to FIBS or the clubs. Data may contain errors: the FIBS site is the reference.', src: 'Data: fibs.it, updated', fail: 'Data is not available. Check your connection and reopen the app.' }
 };
 const I = { home: '<path d="M12 21 5 14V5h14v9z"/>', games: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', table: '<path d="M4 20v-7h5v7M9 20V5h6v15M15 20v-9h5v9M3 20h18"/>', news: '<path d="M6 17V10a6 6 0 0 1 12 0v7l2 1H4zM10 21h4"/>', settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>' };
 const icon = (k, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
@@ -113,9 +113,23 @@ const views = {
     return page(`<p class="lead">${esc(team(prefs.team).short)}</p>`, state === 'off' ? phone + feed : feed + phone);
   },
   settings() {
-    return page('', `<section><h2>${t().myTeam}</h2><button class="pick" data-act="team">${badge(prefs.team)}<span>${esc(team(prefs.team).name)}</span><i>${t().change}</i></button></section><section><h2>${t().lang}</h2><div class="seg">${[['it', 'Italiano'], ['en', 'English']].map(([k, n]) => `<button data-lang="${k}" aria-pressed="${prefs.lang === k}">${n}</button>`).join('')}</div></section><section><h2>${t().theme}</h2><div class="seg">${['system', 'light', 'dark'].map(k => `<button data-theme-pick="${k}" aria-pressed="${prefs.theme === k}">${t()[k]}</button>`).join('')}</div></section><section><label class="row"><span>${t().logos}</span><input type="checkbox" role="switch" id="logos" ${prefs.logos ? 'checked' : ''}></label><p class="soft small">${t().logosT}</p></section><section><h2>${t().about}</h2><p>${t().aboutT}</p><p style="margin-top:12px"><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(comp.source)}calendars">${t().site}</a></p><p class="soft small" style="margin-top:10px">${t().src} ${esc(fmt(comp.updated, { day: 'numeric', month: 'long', year: 'numeric' }))}. Rundown ${VERSION}, GNeUR, GPL-3.0.</p></section>`);
+    return page(`<div id="ver" class="ver">${versionLine()}</div>`, `<section><h2>${t().myTeam}</h2><button class="pick" data-act="team">${badge(prefs.team)}<span>${esc(team(prefs.team).name)}</span><i>${t().change}</i></button></section><section><h2>${t().lang}</h2><div class="seg">${[['it', 'Italiano'], ['en', 'English']].map(([k, n]) => `<button data-lang="${k}" aria-pressed="${prefs.lang === k}">${n}</button>`).join('')}</div></section><section><h2>${t().theme}</h2><div class="seg">${['system', 'light', 'dark'].map(k => `<button data-theme-pick="${k}" aria-pressed="${prefs.theme === k}">${t()[k]}</button>`).join('')}</div></section><section><label class="row"><span>${t().logos}</span><input type="checkbox" role="switch" id="logos" ${prefs.logos ? 'checked' : ''}></label><p class="soft small">${t().logosT}</p></section><section><h2>${t().about}</h2><p>${t().aboutT}</p><p style="margin-top:12px"><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(comp.source)}calendars">${t().site}</a></p><p class="soft small" style="margin-top:10px">${t().src} ${esc(fmt(comp.updated, { day: 'numeric', month: 'long', year: 'numeric' }))}. Rundown ${VERSION}, GNeUR, GPL-3.0.</p></section>`);
   }
 };
+// Compares this copy with the version number published next to the app.
+let latest = '';
+const newer = (a, b) => { const x = a.split('.'), y = b.split('.'), i = [0, 1, 2].find(k => +x[k] !== +y[k]); return i !== undefined && +x[i] > +y[i]; };
+const versionLine = () => {
+  const out = /^\d/.test(latest) && newer(latest, VERSION);
+  return `<p role="status"><b>${t().ver} ${VERSION}</b><span>${out ? `${t().vNew} ${latest}` : latest === 'offline' ? t().vOff : latest ? t().vLatest : t().vCheck}</span></p>${out ? `<button class="btn go" data-act="update">${t().vGo}</button>` : ''}`;
+};
+async function checkVersion() {
+  try {
+    const r = await fetch('version.json', { cache: 'no-store' }), v = r.ok ? (await r.json()).version : '';
+    latest = /^\d+\.\d+\.\d+$/.test(v) ? v : 'offline';
+  } catch { latest = 'offline'; }
+  if ($('ver')) $('ver').innerHTML = versionLine();
+}
 const wanted = n => prefs.kinds[n.kind === 'cancelled' ? 'moved' : n.kind];
 
 function draw(keepScroll) {
@@ -172,7 +186,7 @@ async function startBackground() {
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) { if (e.target === $('sheet')) $('sheet').close(); return; }
   const d = b.dataset;
-  if (d.tab) { tab = d.tab; draw(); }
+  if (d.tab) { tab = d.tab; draw(); if (tab === 'settings') checkVersion(); }
   else if (d.themePick) { prefs.theme = d.themePick; draw(true); await savePrefs(); }
   else if (d.list) { listing = d.list; draw(); }
   else if (d.act === 'results') { tab = 'games'; scope = 'all'; listing = 'played'; draw(); }
@@ -183,6 +197,7 @@ document.addEventListener('click', async e => {
   else if (d.team) { prefs.team = d.team; $('toast').innerHTML = ''; await savePrefs(); $('sheet').close(); tab = 'home'; draw(); }
   else if (d.lang) { prefs.lang = d.lang; await savePrefs(); draw(true); }
   else if (d.act === 'team') pickTeam();
+  else if (d.act === 'update') { b.disabled = true; b.textContent = t().vWait; try { await reg?.update(); } catch { /* the reload below still tries */ } setTimeout(() => location.reload(), 4000); }
   else if (d.act === 'notify') {
     prefs.notify = (await Notification.requestPermission()) === 'granted';
     await savePrefs(); if (prefs.notify) await startBackground(); draw(true);
@@ -204,13 +219,13 @@ document.addEventListener('change', async e => {
   const day = store.get('day');
   today = replay ? (day >= index.replayFrom && day <= index.replayTo ? day : index.replayStart) : L.localToday();
   try { const k = sessionStorage.getItem('rundown.tab'); if (views[k]) tab = k; } catch { /* storage off */ }
-  draw(); await savePrefs();
+  draw(); await savePrefs(); if (tab === 'settings') checkVersion();
   document.fonts?.ready.then(fit); addEventListener('resize', fit);
   try {
     const sw = navigator.serviceWorker, updating = !!sw.controller; let done = false;
     sw.addEventListener('controllerchange', () => { if (updating && !done) { done = true; location.reload(); } });
     await sw.register('sw.js', { updateViaCache: 'none' });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg?.update().catch(() => {}); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) return; reg?.update().catch(() => {}); if (tab === 'settings') checkVersion(); });
     reg = await navigator.serviceWorker.ready;
     if (prefs.notify) { await startBackground(); if (!replay) reg.active.postMessage('check'); }
     if (tab === 'news') draw(true);

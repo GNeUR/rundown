@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 - 2026-12-28
+- Settings show the version in use and whether it is the latest, with an Update button when it is not
+
 ## 0.7.0 - 2026-12-28
 - Settings moved to the bottom bar; team button removed from the top
 - Scores line up, whatever the digits
