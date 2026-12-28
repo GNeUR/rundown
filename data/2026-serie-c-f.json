@@ -1,0 +1,884 @@
+{
+ "id": "2026-serie-c-f",
+ "league": "Serie C Baseball",
+ "season": 2026,
+ "group": "Girone F",
+ "updated": "2026-12-28",
+ "source": "https://www.fibs.it/it/events/2026-serie-c-baseball-2026/",
+ "teams": {
+  "EBC": {
+   "fibsId": 40713,
+   "short": "Europa",
+   "name": "Europa Baseball Club",
+   "logo": "https://static.wbsc.org/assets/cms/teams/logo/22c4a6ab-9e2f-bdff-2a60-449d41218cd7.jpg"
+  },
+  "BPV": {
+   "fibsId": 40473,
+   "short": "Blu Fioi Ponzano",
+   "name": "Baseball Ponzano Veneto – Blu Fioi",
+   "logo": "https://static.wbsc.org/assets/cms/teams/logo/f5219815-ee03-aeb6-c7ee-e744d8403eb0.jpg"
+  },
+  "BUT": {
+   "fibsId": 40337,
+   "short": "White Sox Buttrio",
+   "name": "White Sox Buttrio Baseball",
+   "logo": "https://static.wbsc.org/assets/cms/teams/logo/6ab27046-f495-c765-4070-a15fd6ef9dd5.jpg"
+  },
+  "APB": {
+   "fibsId": 40709,
+   "short": "Astros Porcia",
+   "name": "Astros Porcia Baseball",
+   "logo": "https://static.wbsc.org/assets/cms/teams/logo/0e1fa5c7-ac18-792d-daf9-517e7d3ab5e8.jpg"
+  },
+  "BCC": {
+   "fibsId": 40715,
+   "short": "Conegliano",
+   "name": "Baseball Club Conegliano",
+   "logo": "https://static.wbsc.org/assets/cms/teams/logo/8f07782a-bf55-d645-e5a7-5443e8175a99.jpg"
+  },
+  "SLS": {
+   "fibsId": 40388,
+   "short": "San Lorenzo Bears",
+   "name": "San Lorenzo Bears",
+   "logo": "https://static.wbsc.org/assets/cms/teams/logo/60182007-d851-8dbb-7ea2-b3dc5b3b2317.jpg"
+  },
+  "WIZ": {
+   "fibsId": null,
+   "short": "Wizards Villafranca",
+   "name": "Wizards Villafranca Baseball",
+   "logo": "https://static.wbsc.org/upload/441ddd79-ced4-ce48-491b-ce8c04646c9f.jpg"
+  },
+  "PHO": {
+   "fibsId": null,
+   "short": "Phoenix",
+   "name": "Phoenix B. & S. Club",
+   "logo": "https://static.wbsc.org/upload/70f79d92-3900-c8d8-3a5f-87079a4ffcf1.png"
+  }
+ },
+ "license": "CC BY-NC-SA 4.0, adapted from fibs.it (short team and field names, game selection)",
+ "official_standings": [
+  {
+   "team": "EBC",
+   "pos": 1,
+   "w": 13,
+   "l": 2,
+   "t": 0,
+   "pct": 0.867,
+   "gb": 0.0
+  },
+  {
+   "team": "BPV",
+   "pos": 2,
+   "w": 8,
+   "l": 6,
+   "t": 0,
+   "pct": 0.571,
+   "gb": 4.5
+  },
+  {
+   "team": "BUT",
+   "pos": 3,
+   "w": 8,
+   "l": 7,
+   "t": 0,
+   "pct": 0.533,
+   "gb": 5.0
+  },
+  {
+   "team": "APB",
+   "pos": 4,
+   "w": 6,
+   "l": 8,
+   "t": 0,
+   "pct": 0.429,
+   "gb": 6.5
+  },
+  {
+   "team": "BCC",
+   "pos": 5,
+   "w": 5,
+   "l": 10,
+   "t": 0,
+   "pct": 0.333,
+   "gb": 8.0
+  },
+  {
+   "team": "SLS",
+   "pos": 6,
+   "w": 4,
+   "l": 11,
+   "t": 0,
+   "pct": 0.267,
+   "gb": 9.0
+  }
+ ],
+ "group_teams": [
+  "EBC",
+  "BPV",
+  "BUT",
+  "APB",
+  "BCC",
+  "SLS"
+ ],
+ "venues": {
+  "EBC": {
+   "name": "Campo parrocchiale Castions delle Mura",
+   "town": "Bagnaria Arsa"
+  },
+  "BPV": {
+   "name": "Stadio Comunale",
+   "town": "Ponzano Veneto"
+  },
+  "BUT": {
+   "name": "Campo Baseball-Softball G. Michelutti",
+   "town": "Buttrio"
+  },
+  "APB": {
+   "name": "Stadio da Baseball Raffaele Zappia",
+   "town": "Porcia"
+  },
+  "BCC": {
+   "name": "Campo Baseball Adelio Freschi",
+   "town": "Conegliano"
+  },
+  "SLS": {
+   "name": "Campo di San Lorenzo Isontino",
+   "town": "San Lorenzo Isontino"
+  },
+  "CER": {
+   "name": "Campo Comunale",
+   "town": "Cervignano del Friuli"
+  },
+  "WIZ": {
+   "name": "Campo di Villafranca",
+   "town": "Villafranca di Verona"
+  },
+  "PHO": {
+   "name": "Stadio Comunale Baseball Simone Scarpelli",
+   "town": "Grosseto"
+  }
+ },
+ "games": [
+  {
+   "id": "B00SCAFA0111-2026",
+   "phase": "regular",
+   "date": "2026-04-12",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    2,
+    12
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0112-2026",
+   "phase": "regular",
+   "date": "2026-04-12",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    8,
+    20
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0113-2026",
+   "phase": "regular",
+   "date": "2026-04-12",
+   "time": "15:00",
+   "away": "BPV",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    1,
+    3
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0211-2026",
+   "phase": "regular",
+   "date": "2026-04-19",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    5,
+    12
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0212-2026",
+   "phase": "regular",
+   "date": "2026-04-19",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    13,
+    6
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0213-2026",
+   "phase": "regular",
+   "date": "2026-04-19",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    10,
+    8
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0311-2026",
+   "phase": "regular",
+   "date": "2026-04-26",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    20,
+    6
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0312-2026",
+   "phase": "regular",
+   "date": "2026-04-26",
+   "time": "15:00",
+   "away": "BPV",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    6,
+    5
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0313-2026",
+   "phase": "regular",
+   "date": "2026-04-26",
+   "time": "16:00",
+   "away": "BUT",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    4,
+    9
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0411-2026",
+   "phase": "regular",
+   "date": "2026-05-03",
+   "time": "15:00",
+   "away": "BPV",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    12,
+    7
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0412-2026",
+   "phase": "regular",
+   "date": "2026-05-03",
+   "time": "15:00",
+   "away": "APB",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    16,
+    12
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0413-2026",
+   "phase": "regular",
+   "date": "2026-05-03",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    15,
+    4
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0511-2026",
+   "phase": "regular",
+   "date": "2026-05-10",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    12,
+    1
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0512-2026",
+   "phase": "regular",
+   "date": "2026-05-10",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    10,
+    7
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFA0513-2026",
+   "phase": "regular",
+   "date": "2026-05-10",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    2,
+    3
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0111-2026",
+   "phase": "regular",
+   "date": "2026-05-17",
+   "time": "15:00",
+   "away": "APB",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    8,
+    4
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0112-2026",
+   "phase": "regular",
+   "date": "2026-05-17",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    6,
+    3
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0113-2026",
+   "phase": "regular",
+   "date": "2026-05-17",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    10,
+    9
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0211-2026",
+   "phase": "regular",
+   "date": "2026-05-24",
+   "time": "15:30",
+   "away": "BPV",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    9,
+    8
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0212-2026",
+   "phase": "regular",
+   "date": "2026-05-24",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    5,
+    10
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0213-2026",
+   "phase": "regular",
+   "date": "2026-05-24",
+   "time": "15:00",
+   "away": "APB",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    0,
+    10
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0311-2026",
+   "phase": "regular",
+   "date": "2026-05-31",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    6,
+    16
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0312-2026",
+   "phase": "regular",
+   "date": "2026-05-31",
+   "time": "15:00",
+   "away": "APB",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    6,
+    6
+   ],
+   "status": "suspended",
+   "note": {
+    "it": "Interrotta al 7° per grandine",
+    "en": "Stopped in the 7th by hail"
+   }
+  },
+  {
+   "id": "B00SCAFR0313-2026",
+   "phase": "regular",
+   "date": "2026-05-31",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    15,
+    12
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0411-2026",
+   "phase": "regular",
+   "date": "2026-06-07",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    4,
+    5
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0412-2026",
+   "phase": "regular",
+   "date": "2026-06-07",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    5,
+    18
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0413-2026",
+   "phase": "regular",
+   "date": "2026-06-07",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    1,
+    6
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0511-2026",
+   "phase": "regular",
+   "date": "2026-06-14",
+   "time": "15:00",
+   "away": "APB",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    1,
+    3
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0512-2026",
+   "phase": "regular",
+   "date": "2026-06-14",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    7,
+    3
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFR0513-2026",
+   "phase": "regular",
+   "date": "2026-06-14",
+   "time": "15:00",
+   "away": "BPV",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    10,
+    13
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0111-2026",
+   "phase": "regular",
+   "date": "2026-06-21",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    6,
+    16
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0112-2026",
+   "phase": "regular",
+   "date": "2026-06-21",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    0,
+    10
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0113-2026",
+   "phase": "regular",
+   "date": "2026-06-21",
+   "time": "16:00",
+   "away": "BPV",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    3,
+    13
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0211-2026",
+   "phase": "regular",
+   "date": "2026-06-28",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    10,
+    13
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0212-2026",
+   "phase": "regular",
+   "date": "2026-06-28",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    4,
+    7
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0213-2026",
+   "phase": "regular",
+   "date": "2026-06-28",
+   "time": "15:00",
+   "away": "SLS",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    3,
+    20
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0311-2026",
+   "phase": "regular",
+   "date": "2026-07-05",
+   "time": "15:00",
+   "away": "BPV",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    3,
+    10
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0312-2026",
+   "phase": "regular",
+   "date": "2026-07-05",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    15,
+    18
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0313-2026",
+   "phase": "regular",
+   "date": "2026-07-05",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "APB",
+   "venue": "APB",
+   "score": [
+    13,
+    1
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0411-2026",
+   "phase": "regular",
+   "date": "2026-07-12",
+   "time": "15:00",
+   "away": "BPV",
+   "home": "BUT",
+   "venue": "BUT",
+   "score": [
+    7,
+    8
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0412-2026",
+   "phase": "regular",
+   "date": "2026-07-12",
+   "time": "15:00",
+   "away": "APB",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    12,
+    13
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0413-2026",
+   "phase": "regular",
+   "date": "2026-07-12",
+   "time": "15:00",
+   "away": "EBC",
+   "home": "BCC",
+   "venue": "BCC",
+   "score": [
+    6,
+    5
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0511-2026",
+   "phase": "regular",
+   "date": "2026-07-19",
+   "time": "15:00",
+   "away": "BCC",
+   "home": "SLS",
+   "venue": "SLS",
+   "score": [
+    11,
+    21
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0512-2026",
+   "phase": "regular",
+   "date": "2026-07-19",
+   "time": "16:00",
+   "away": "APB",
+   "home": "BPV",
+   "venue": "BPV",
+   "score": [
+    7,
+    10
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCAFX0513-2026",
+   "phase": "regular",
+   "date": "2026-07-19",
+   "time": "15:00",
+   "away": "BUT",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    3,
+    14
+   ],
+   "status": "final"
+  },
+  {
+   "id": "B00SCS3A0111-2026",
+   "phase": "semi",
+   "date": "2026-08-30",
+   "time": "11:00",
+   "away": "WIZ",
+   "home": "EBC",
+   "venue": "CER",
+   "score": [
+    1,
+    4
+   ],
+   "status": "final",
+   "since": "2026-07-20"
+  },
+  {
+   "id": "B00SCS3R0111-2026",
+   "phase": "semi",
+   "date": "2026-09-06",
+   "time": "11:00",
+   "away": "EBC",
+   "home": "WIZ",
+   "venue": "WIZ",
+   "score": [
+    5,
+    16
+   ],
+   "status": "final",
+   "since": "2026-07-20"
+  },
+  {
+   "id": "B00SCS3R0211-2026",
+   "phase": "semi",
+   "date": "2026-09-06",
+   "time": null,
+   "away": "EBC",
+   "home": "WIZ",
+   "venue": "WIZ",
+   "score": [
+    3,
+    0
+   ],
+   "status": "final",
+   "since": "2026-07-20"
+  },
+  {
+   "id": "B00SCFBA0111-2026",
+   "phase": "final",
+   "date": "2026-09-13",
+   "time": "11:00",
+   "away": "EBC",
+   "home": "PHO",
+   "venue": "PHO",
+   "score": [
+    4,
+    9
+   ],
+   "status": "final",
+   "since": "2026-09-07"
+  },
+  {
+   "id": "B00SCFBR0111-2026",
+   "phase": "final",
+   "date": "2026-09-20",
+   "time": "10:30",
+   "away": "PHO",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": [
+    10,
+    2
+   ],
+   "status": "final",
+   "since": "2026-09-07"
+  },
+  {
+   "id": "B00SCFBR0112-2026",
+   "phase": "final",
+   "date": "2026-09-20",
+   "time": null,
+   "away": "PHO",
+   "home": "EBC",
+   "venue": "EBC",
+   "score": null,
+   "status": "cancelled",
+   "since": "2026-09-07"
+  }
+ ]
+}

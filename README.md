@@ -1,0 +1,58 @@
+# Rundown
+
+*[English version](README.en.md)*
+
+Rundown è un'app gratuita per seguire il baseball italiano: quando gioca la tua squadra, dove, e com'è finita.
+
+> **Prototipo non ufficiale.** Rundown è fatta da semplici appassionati di baseball. Non è un'app della FIBS e non è collegata, approvata o sponsorizzata dalla FIBS, dalla WBSC o dalle società sportive.
+
+<p>
+<img src="docs/screenshots/team.png" width="230" alt="Prossima partita della squadra, con data, ora e campo">
+<img src="docs/screenshots/results.png" width="230" alt="Risultati di tutto il girone">
+<img src="docs/screenshots/table.png" width="230" alt="Classifica del girone">
+<img src="docs/screenshots/team-dark.png" width="230" alt="La stessa schermata con il tema scuro">
+</p>
+
+## Cosa contiene il prototipo
+
+Il prototipo ripercorre la **Serie C Baseball 2026, Girone F**, con le semifinali e le finali dell'Europa. La stagione è finita: con le frecce in alto si avanza giorno per giorno, come se fosse in corso. Non mostra partite attuali.
+
+## Come funziona
+
+- **Squadra:** la prossima partita con data, ora e campo, le indicazioni stradali, l'aggiunta al calendario, l'ultimo risultato e l'ultima giornata.
+- **Partite:** quelle in programma e i risultati, della tua squadra o di tutto il girone. Toccando una partita vedi i precedenti in stagione.
+- **Classifica:** la situazione del girone nel giorno scelto.
+- **Avvisi:** promemoria il giorno prima, risultati e cambi di programma, anche come notifiche sul telefono.
+- **Impostazioni:** squadra, lingua (italiano o inglese), tema (sistema, chiaro o scuro) e loghi.
+
+Dopo la prima apertura funziona anche senza connessione.
+
+## Installazione su Android
+
+1. Apri la pagina dell'app con Chrome.
+2. Nel menu ⋮ scegli **Aggiungi a schermata Home**, poi **Installa**.
+3. Per le notifiche, apri **Avvisi** e tocca **Attiva le notifiche**.
+
+## Privacy
+
+- Nessun account, nessuna pubblicità, nessuna statistica d'uso, nessun cookie.
+- Squadra, lingua e altre preferenze restano sul tuo dispositivo e non vengono inviate a nessuno.
+- Le notifiche sono create dal telefono: nessun server conserva un identificativo del dispositivo.
+- I loghi delle squadre vengono scaricati da `static.wbsc.org`. Come per ogni immagine sul web, quel sito vede l'indirizzo IP di chi la scarica. Puoi spegnerli nelle impostazioni.
+- "Portami lì" e "Aggiungi al calendario" aprono Google Maps e Google Calendar solo quando li tocchi, inviando a Google i dati della partita.
+- Chi ospita la pagina (per esempio GitHub Pages) può registrare gli indirizzi IP dei visitatori, come ogni sito web.
+
+## Dati
+
+Calendario e risultati provengono da [fibs.it](https://www.fibs.it). La classifica finale è quella ufficiale; quelle dei giorni precedenti sono ricostruite dai risultati solo per questa simulazione, perché la FIBS pubblica solo la classifica attuale.
+
+I dati possono contenere errori o non essere aggiornati. **Fa sempre fede il sito della FIBS**: controllalo prima di metterti in viaggio.
+
+## Licenze e marchi
+
+- **Codice:** Copyright (C) 2026 GNeUR, licenza [GNU GPL versione 3 o successiva](LICENSE). Il programma è distribuito senza alcuna garanzia.
+- **Dati delle partite:** fonte FIBS, licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it), uso non commerciale. Dettagli e modifiche in [data/LICENSE.txt](data/LICENSE.txt).
+- **Caratteri:** Figtree e Big Shoulders, SIL Open Font License (testi nella cartella `fonts`).
+- **Nomi e loghi** di FIBS, WBSC e società appartengono ai rispettivi proprietari. Servono solo a riconoscere le squadre e non sono inclusi nei file del progetto.
+
+Se rappresenti una società o la federazione e vuoi una correzione o la rimozione di un contenuto, apri una segnalazione nella sezione **Issues**.

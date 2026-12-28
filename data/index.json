@@ -1,0 +1,12 @@
+{
+ "mode": "replay",
+ "replayStart": "2026-06-04",
+ "replayFrom": "2026-04-05",
+ "replayTo": "2026-09-21",
+ "competitions": [
+  {
+   "id": "2026-serie-c-f",
+   "file": "data/2026-serie-c-f.json"
+  }
+ ]
+}
