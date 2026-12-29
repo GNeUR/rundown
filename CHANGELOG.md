@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 - 2026-12-29
+- After the regular season every game says what it is: semifinal, final, promotion or relegation playoff, and which game of the series
+- Series score, and what happens to who wins and who loses, on the first screen and in each game
+- Table: new "Playoffs" page with how promotions and relegations work, all the series, and who went up or down
+- Tables show how each team ended: promoted, relegated, lost the final
+- Games that may not be needed are marked "only if needed"
+- Alerts name the playoff stage
+- "Phoenix" is now "Phoenix Grosseto"
+
 ## 0.9.0 - 2026-12-29
 - The whole of Italy: Serie A Gold, Serie A Silver, Serie B and Serie C 2026, 19 groups, 138 teams in the tables, playoffs included
 - First opening asks for your team; search by name, or browse by league and group

@@ -14,16 +14,77 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   };
 
+  const byDate = (a, b) => (a.date + (a.time || '99') + a.id).localeCompare(b.date + (b.time || '99') + b.id);
+  const rules = comp => root.Rules?.[comp.season]?.[comp.id];
+  const code = g => g.id.slice(5, 7); // B00SC-S1-A0111: Serie C, semifinal 1
+
+  // Number of each game inside its series. A stopped game and its continuation are the same game.
+  function numbers(comp) {
+    const no = {}, last = {};
+    for (const g of comp.games.filter(g => g.phase !== 'regular').sort(byDate)) {
+      const k = g.phase + code(g), p = last[k], again = p && (p.status === 'suspended' || p.status === 'postponed');
+      no[g.id] = { no: p ? no[p.id].no + (again ? 0 : 1) : 1, after: again ? p.date : null }; last[k] = g;
+    }
+    return no;
+  }
+
+  // The series played after the regular season, in order, with games won so far.
+  function seriesOf(comp, games) {
+    const map = new Map(), r = rules(comp);
+    for (const g of games) {
+      if (g.phase === 'regular') continue;
+      const k = g.phase + code(g);
+      if (!map.has(k)) map.set(k, { key: k, code: code(g), phase: g.phase, rule: r?.phases[g.phase], teams: [g.away, g.home], wins: [0, 0], games: [] });
+      const s = map.get(k); s.games.push(g);
+      const w = outcome(g, s.teams[0]); if (w) s.wins[w === 'W' ? 0 : 1]++;
+    }
+    const order = r ? Object.keys(r.phases) : [];
+    return [...map.values()].map(s => {
+      s.need = s.rule ? (s.rule.best + 1) / 2 : null;
+      const i = s.need ? s.wins.indexOf(s.need) : -1;
+      s.winner = i < 0 ? null : s.teams[i]; s.loser = i < 0 ? null : s.teams[1 - i];
+      return s;
+    }).sort((a, b) => order.indexOf(a.phase) - order.indexOf(b.phase) || a.code.localeCompare(b.code));
+  }
+  // A game that is played only if the series is still open by then.
+  const ifNeeded = (s, g) => !!s.need && g.status === 'scheduled' && g.no > s.wins[0] + s.wins[1] + s.need - Math.max(...s.wins);
+  // Who the winner meets next: one team, or the two still playing for it.
+  const nextRivals = (comp, all, s) => {
+    const to = rules(comp)?.next[s.code], other = to && all.find(x => x !== s && rules(comp).next[x.code] === to);
+    return !other ? [] : other.winner ? [other.winner] : other.teams;
+  };
+
+  // Where a team stands after the regular season: { kind, phase, to, rival }, or null when there is nothing to say.
+  function fate(comp, games, team, replay) {
+    const r = rules(comp), s = seriesOf(comp, games).filter(x => x.teams.includes(team)).pop();
+    if (!r) return null;
+    if (s) {
+      const rival = s.teams.find(x => x !== team), out = { phase: s.phase, rival, series: s };
+      if (!s.winner) return { ...out, kind: 'playing' };
+      const o = s.winner === team ? s.rule.win : s.rule.lose, won = s.winner === team;
+      return o.next ? { kind: 'through', phase: o.next, series: s } : o.title ? { ...out, kind: 'title' } : o.up ? { ...out, kind: 'up', to: o.up } : o.down ? { ...out, kind: 'down', to: o.down } : { ...out, kind: won ? 'safe' : 'out', to: o.stay };
+    }
+    const group = comp.teams[team].group, n = r.down?.last[group];
+    if (!n) return null;
+    const table = standings(comp, games, group, replay);
+    if (games.filter(inGroup(comp, group)).some(g => g.status === 'scheduled') || !table.official || !table.length) return null;
+    return table.slice(-n).some(x => x.team === team) ? { kind: 'down', to: r.down.to } : null;
+  }
+
   // The season as it was known on the morning of `today`.
   // Replay hides scores and cancellations of games not played yet.
   function seasonAt(comp, today, replay) {
-    return comp.games
-      .filter(g => !replay || !g.since || g.since <= today)
+    const no = numbers(comp);
+    const list = comp.games
+      .filter(g => !replay || ((!g.since || g.since <= today) && !(no[g.id]?.after >= today)))
       .map(g => {
         const future = replay && g.date >= today;
-        return { ...g, status: future ? 'scheduled' : g.status, score: future ? null : g.score, note: future ? null : g.note };
+        return { ...g, no: no[g.id]?.no, status: future ? 'scheduled' : g.status, score: future ? null : g.score, note: future ? null : g.note };
       })
-      .sort((a, b) => (a.date + (a.time || '99') + a.id).localeCompare(b.date + (b.time || '99') + b.id));
+      .sort(byDate);
+    // Once a series is won, the games left in it are not played.
+    for (const s of seriesOf(comp, list)) if (s.winner) for (const g of s.games) if (g.status === 'scheduled') { g.status = 'cancelled'; g.note = { it: 'non più necessaria', en: 'no longer needed' }; }
+    return list;
   }
 
   const has = (g, t) => g.away === t || g.home === t;
@@ -76,6 +137,11 @@
   }
   // Some fields are published with just the name of the town.
   const placeText = v => v.name.replace(/\W/g, '') === v.town.replace(/\W/g, '') ? v.town : `${v.name}, ${v.town}`;
+  const STAGE = {
+    it: { quarter: 'Quarti di finale', semi: 'Semifinale', final: 'Finale', series: 'Finale scudetto', promo: 'Playoff promozione', playoff: 'Playoff promozione', playout: 'Play-out salvezza', game: 'gara' },
+    en: { quarter: 'Quarterfinal', semi: 'Semifinal', final: 'Final', series: 'Title series', promo: 'Promotion playoff', playoff: 'Promotion playoff', playout: 'Relegation playoff', game: 'game' }
+  };
+  const stage = (g, lang) => g.phase === 'regular' ? '' : `${STAGE[lang][g.phase]}, ${STAGE[lang].game} ${g.no}`;
   const stamp = g => [g.date, g.time || '', g.venue].join('|');
   const stamps = games => Object.fromEntries(games.map(g => [g.id, stamp(g)]));
 
@@ -84,16 +150,16 @@
     const vs = `${T(g.away)} @ ${T(g.home)}`;
     const when = new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(g.date)));
     const hour = g.time || (it ? 'dopo gara 1' : 'after game 1');
-    const place = placeText(v);
+    const place = placeText(v), st = stage(g, lang), pre = st ? st + '. ' : '';
     if (n.kind === 'result') {
       const r = outcome(g, team), s = `${T(g.away)} ${g.score[0]} - ${g.score[1]} ${T(g.home)}`;
       const title = r === 'W' ? (it ? `Vittoria ${T(team)}!` : `${T(team)} win!`) : r === 'L' ? (it ? `Sconfitta ${T(team)}` : `${T(team)} lose`) : (it ? 'Partita interrotta' : 'Game stopped');
-      return { title, body: s + (g.note ? ` (${g.note[lang]})` : '') };
+      return { title, body: pre + s + (g.note ? ` (${g.note[lang]})` : '') };
     }
-    if (n.kind === 'cancelled') return { title: g.status === 'postponed' ? (it ? 'Partita rinviata' : 'Game postponed') : (it ? 'Partita non disputata' : 'Game not played'), body: `${vs}, ${when}${g.note ? ` (${g.note[lang]})` : ''}` };
-    if (n.kind === 'moved') return { title: it ? 'Partita cambiata' : 'Game changed', body: `${vs}: ${when}, ${hour}. ${place}` };
-    return { title: vs, body: `${when}, ${hour}. ${place}` };
+    if (n.kind === 'cancelled') return { title: g.status === 'postponed' ? (it ? 'Partita rinviata' : 'Game postponed') : (it ? 'Partita non disputata' : 'Game not played'), body: `${pre}${vs}, ${when}${g.note ? ` (${g.note[lang]})` : ''}` };
+    if (n.kind === 'moved') return { title: it ? 'Partita cambiata' : 'Game changed', body: `${pre}${vs}: ${when}, ${hour}. ${place}` };
+    return { title: vs, body: `${pre}${when}, ${hour}. ${place}` };
   }
 
-  root.Logic = { addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
+  root.Logic = { rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
 })(typeof self !== 'undefined' ? self : globalThis);

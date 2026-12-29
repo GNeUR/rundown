@@ -81,3 +81,7 @@ header{max-width:680px}
 @media (max-width:370px){.name{grid-template-columns:minmax(0,1fr) 48px}.name>img,.name>svg{width:48px;height:48px}.brand{font-size:32px}}
 @media (min-width:640px){dialog{margin:auto;border-radius:28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.stagetop{font:900 30px/1.05 var(--big);color:var(--hi);margin-bottom:8px}.stage{font-weight:600;color:var(--ink)}
+.fate{display:block;font-size:14px;line-height:1.25;font-weight:600;color:var(--soft)}.fate.up,.fate.title,.fate.safe{color:var(--acc)}.fate.down{color:var(--loss)}tr.me .fate{color:var(--hi)}
+.last .kick{grid-column:1/-1;margin-bottom:2px;color:var(--soft)}.last .kick::first-letter{text-transform:uppercase}.last .t.mine{color:var(--acc)}.stakes{padding:12px 16px 0}.stakes p+p{margin-top:4px}.sheet a:not(.btn),dialog a:not(.btn){color:var(--acc)}

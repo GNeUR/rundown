@@ -23,6 +23,7 @@ It replays the **2026** season of the whole country: **Serie A Gold, Serie A Sil
 - **Team:** next game with date, time and field, directions, calendar, last result and latest round.
 - **Games:** upcoming games and results, for your team or any league and group. Tap a game for earlier meetings.
 - **Table:** any group on the chosen day. Tap a team to see its season and follow it.
+- **Playoffs:** in Table, how promotion and relegation playoffs work, all the series, who goes up and who goes down. Every game says its stage and what happens to who wins or loses. The 2026 rules are in `rules.js`, copied from the FIBS rules.
 - **Alerts:** a reminder the day before, results and schedule changes, also as phone notifications.
 - **Settings:** team, language (Italian or English), theme (system, light or dark) and club logos.
 
