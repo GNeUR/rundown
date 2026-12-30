@@ -61,8 +61,8 @@
   function slot(comp, games, s, replay) {
     if (comp.teams[s]) return { team: s };
     const pos = parseInt(s), group = s.slice(String(pos).length), rows = standings(comp, games, group, replay).filter(r => r.pos === pos);
-    const only = rows.length === 1 && rows[0].w + rows[0].l > 0 ? rows[0].team : null, over = groupOver(comp, games, group);
-    return { pos, group, team: over ? only : null, leader: over ? null : only };
+    const left = games.filter(inGroup(comp, group)).filter(g => g.status === 'scheduled' && !g.idle), only = rows.length === 1 && rows[0].w + rows[0].l > 0 ? rows[0].team : null;
+    return { pos, group, left, team: groupOver(comp, games, group) ? only : null };
   }
   // The series the rules plan for a phase, before FIBS publishes its games.
   function planned(comp, games, phase, replay) {
@@ -181,6 +181,9 @@
       const day = replay ? addDays(last.date, 1) : today;
       const o = day <= today ? outlook(comp, replay ? seasonAt(comp, day, true) : games, team, replay) : null;
       if (o?.kind === 'next') out.push({ id: `${comp.season}:${o.phase}:next`, kind: 'next', day, outlook: o });
+      // Said again when an opponent that was still open gets its name.
+      const i = rivalInfo(comp, games, team, replay);
+      if (i?.later && i.day <= today && (replay || daysBetween(i.day, today) <= 7)) out.push({ id: `${comp.season}:${i.phase}:rival`, kind: 'next', day: replay ? i.day : today, rival: i });
     }
     const order = n => n.game?.id || '';
     return out.sort((a, b) => b.day.localeCompare(a.day) || order(b).localeCompare(order(a)));
@@ -188,14 +191,18 @@
   // Some fields are published with just the name of the town.
   const placeText = v => v.name.replace(/\W/g, '') === v.town.replace(/\W/g, '') ? v.town : `${v.name}, ${v.town}`;
   const STAGE = {
-    it: { quarter: 'Quarti di finale', semi: 'Semifinale', final: 'Finale', series: 'Finale scudetto', promo: 'Playoff promozione', playoff: 'Playoff promozione', playout: 'Play-out salvezza', game: 'gara' },
-    en: { quarter: 'Quarterfinal', semi: 'Semifinal', final: 'Final', series: 'Title series', promo: 'Promotion playoff', playoff: 'Promotion playoff', playout: 'Relegation playoff', game: 'game' }
+    it: { quarter: 'Quarti di finale', semi: 'Semifinale', final: 'Finale', series: 'Finale scudetto', promo: 'Playoff promozione', playoff: 'Playoff promozione', playout: 'Playout salvezza', game: 'gara' },
+    en: { quarter: 'Quarterfinal', semi: 'Semifinal', final: 'Final', series: 'Championship series', promo: 'Promotion playoff', playoff: 'Promotion playoff', playout: 'Relegation playoff', game: 'game' }
   };
   const ORD = { it: ['', 'prima', 'seconda', 'terza', 'quarta', 'quinta', 'sesta', 'settima', 'ottava'], en: ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'] };
-  const slotName = (comp, s, lang) => s.team ? comp.teams[s.team].short : lang === 'it' ? `la ${ORD.it[s.pos]} del Girone ${s.group}` : `the ${ORD.en[s.pos]} of Group ${s.group}`;
+  const slotName = (comp, s, lang) => s.team ? comp.teams[s.team].short : lang === 'it' ? `la ${ORD.it[s.pos]} del Girone ${s.group}` : `the team in ${ORD.en[s.pos]} place in Group ${s.group}`;
   const TOWARDS = {
-    it: { quarter: 'Verso i quarti di finale', semi: 'Verso la semifinale', promo: 'Verso i playoff promozione', playoff: 'Verso i playoff promozione', playout: 'Verso i play-out salvezza' },
-    en: { quarter: 'Next: the quarterfinals', semi: 'Next: the semifinals', promo: 'Next: the promotion playoffs', playoff: 'Next: the promotion playoffs', playout: 'Next: the relegation playoffs' }
+    it: { quarter: 'Verso i quarti di finale', semi: 'Verso la semifinale', promo: 'Verso i playoff promozione', playoff: 'Verso i playoff promozione', playout: 'Verso i playout salvezza' },
+    en: { quarter: 'Heading for the quarterfinals', semi: 'Heading for the semifinals', promo: 'Heading for the promotion playoffs', playoff: 'Heading for the promotion playoffs', playout: 'Heading for the relegation playoffs' }
+  };
+  const GOES = {
+    it: { quarter: 'va ai quarti di finale', semi: 'va in semifinale', promo: 'va ai playoff promozione', playoff: 'va ai playoff promozione', playout: 'va ai playout per non retrocedere' },
+    en: { quarter: 'goes to the quarterfinals', semi: 'goes to the semifinals', promo: 'goes to the promotion playoffs', playoff: 'goes to the promotion playoffs', playout: 'goes to the relegation playoffs' }
   };
   // First game day of a phase in the rules, in words, or '' when they do not give it.
   function planDate(comp, phase, lang) {
@@ -203,31 +210,60 @@
     const f = (x, i) => i < d.length - 1 && x.slice(0, 7) === d[i + 1].slice(0, 7) ? String(+x.slice(8)) : new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(x)));
     return d.map(f).join(lang === 'it' ? ' o ' : ' or ');
   }
-  function outlookText(comp, o, lang) {
-    const it = lang === 'it', d = planDate(comp, o.phase, lang), r = slotName(comp, o.rival, lang);
-    const now = o.rival.leader ? (it ? `, al momento ${comp.teams[o.rival.leader].short}` : `, for now ${comp.teams[o.rival.leader].short}`) : '';
-    return (it ? `Avversaria: ${r}${now}.` : `Opponent: ${r}${now}.`) + (d ? (it ? ` Gara 1 prevista il ${d}.` : ` Game 1 is planned for ${d}.`) : '');
+  // Dates inside a sentence. Italian changes the article before 8 and 11.
+  const dayName = (d, lang) => new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(d)));
+  const onDay = (text, lang) => lang === 'en' ? `on ${text}` : /^(8|11)\b/.test(text) ? `l’${text}` : `il ${text}`;
+  const untilDay = (text, lang) => lang === 'en' ? `until ${text}` : /^(8|11)\b/.test(text) ? `fino all’${text}` : `fino al ${text}`;
+  const finished = (name, pos, group, lang) => lang === 'it' ? `${name} ha finito il Girone ${group} ${pos === 8 || pos === 11 ? 'all’' : 'al '}${pos}° posto` : `${name} finished ${ORD.en[pos] || `number ${pos}`} in Group ${group}`;
+  // Three plain sentences or so: where the team finished, who it meets, when. The opponent is named only when it is certain.
+  function outlookText(comp, o, team, today, lang) {
+    const it = lang === 'it', T = k => comp.teams[k].short, r = o.rival, out = [], d = planDate(comp, o.phase, lang), me = T(team);
+    out.push(o.pos ? finished(me, o.pos, o.group, lang) + (it ? ` e per regolamento ${GOES.it[o.phase]}.` : ` and, under the rules, ${GOES.en[o.phase]}.`) : it ? `${me} ${GOES.it[o.phase]}, ammessa direttamente dal regolamento.` : `${me} ${GOES.en[o.phase]} directly, as the rules say.`);
+    if (r.team) out.push(!r.pos ? (it ? `Giocherà contro ${T(r.team)}, ammessa direttamente dal regolamento.` : `The opponent is ${T(r.team)}, let in directly by the rules.`) : (it ? `Giocherà contro ${T(r.team)}, che ha finito il Girone ${r.group} al ${r.pos}° posto.` : `The opponent is ${T(r.team)}, who finished ${ORD.en[r.pos]} in Group ${r.group}.`));
+    else {
+      const who = slotName(comp, r, lang), last = r.left.length ? r.left.at(-1).date : null, x = r.left[0], day = y => y === today ? (it ? 'oggi' : 'today') : onDay(dayName(y, lang), lang);
+      out.push(it ? 'L’avversaria non è ancora decisa.' : 'The opponent is not decided yet.');
+      out.push(!last ? (it ? `Sarà ${who}, ma più squadre sono a pari merito e deve scegliere la FIBS.` : `It will be ${who}, but teams are level there and FIBS has to choose.`)
+        : r.left.length === 1 ? (it ? `Sarà ${who}, dove manca solo ${T(x.away)} contro ${T(x.home)}, che si gioca ${day(x.date)}.` : `It will be ${who}. The only game left there is ${T(x.away)} against ${T(x.home)}, ${day(x.date)}.`)
+          : (it ? `Sarà ${who}, dove si gioca ancora ${untilDay(dayName(last, lang), lang)}.` : `It will be ${who}, which plays ${untilDay(dayName(last, lang), lang)}.`));
+    }
+    if (d) out.push(it ? `La prima partita è prevista ${onDay(d, lang)}.` : `The first game is planned for ${d}.`);
+    return out;
+  }
+  // Who the team met when the opponent came out of a group that ended later, and how that team got there.
+  function rivalInfo(comp, games, team, replay) {
+    const r = rules(comp), id = comp.teams[team].group, s = seriesOf(comp, games).find(x => x.teams.includes(team) && r?.seeds?.[x.phase]), o = s ? null : outlook(comp, games, team, replay);
+    const rival = s ? s.teams.find(x => x !== team) : o?.kind === 'next' ? o.rival.team : null, other = rival && comp.teams[rival].group;
+    if (!id || !other) return null;
+    const end = g => games.filter(inGroup(comp, g)).filter(x => x.status !== 'scheduled' && x.status !== 'cancelled').pop(), last = end(other), row = standings(comp, games, other, replay).find(x => x.team === rival);
+    if (!last || !row || !groupOver(comp, games, other)) return null;
+    return { rival, phase: s ? s.phase : o.phase, group: other, pos: row.pos, last, later: last.date > end(id).date, alone: games.filter(inGroup(comp, other)).filter(x => x.score && x.date === last.date).length === 1, day: addDays(last.date, 1), started: !!s && s.games.some(g => g.score) };
+  }
+  function rivalText(comp, i, lang) {
+    const it = lang === 'it', T = k => comp.teams[k].short, g = i.last, won = outcome(g, i.rival) === 'W', sc = g.score && [Math.max(...g.score), Math.min(...g.score)], foe = T(g.away === i.rival ? g.home : g.away);
+    return finished(T(i.rival), i.pos, i.group, lang) + '.' + (won && i.alone ? (it ? ` Nell’ultima partita del girone, ${onDay(dayName(g.date, lang), lang)}, ha battuto ${foe} ${sc[0]} a ${sc[1]}.` : ` In the last game of the group, ${onDay(dayName(g.date, lang), lang)}, they beat ${foe} ${sc[0]}-${sc[1]}.`) : '');
   }
   const stage = (g, lang) => g.phase === 'regular' ? '' : `${STAGE[lang][g.phase]}, ${STAGE[lang].game} ${g.no}`;
   const stamp = g => [g.date, g.time || '', g.venue].join('|');
   const stamps = games => Object.fromEntries(games.map(g => [g.id, stamp(g)]));
 
   function noticeText(n, comp, team, lang) {
-    if (n.kind === 'next') return { title: TOWARDS[lang][n.outlook.phase], body: `${comp.teams[team].short}: ${outlookText(comp, n.outlook, lang)}` };
+    if (n.rival) return { title: lang === 'it' ? `L’avversaria è ${comp.teams[n.rival.rival].short}` : `The opponent is ${comp.teams[n.rival.rival].short}`, body: rivalText(comp, n.rival, lang) };
+    if (n.kind === 'next') return { title: TOWARDS[lang][n.outlook.phase], body: outlookText(comp, n.outlook, team, n.day, lang).join(' ') };
     const g = n.game, it = lang === 'it', v = comp.venues[g.venue], T = t => comp.teams[t].short;
     const vs = `${T(g.away)} @ ${T(g.home)}`;
     const when = new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(g.date)));
-    const hour = g.time || (it ? 'dopo gara 1' : 'after game 1');
+    const hour = g.time ? (it ? ` alle ${g.time}` : ` at ${g.time}`) : it ? ', dopo gara 1' : ', after game 1';
     const place = placeText(v), st = stage(g, lang), pre = st ? st + '. ' : '';
     if (n.kind === 'result') {
       const r = outcome(g, team), s = `${T(g.away)} ${g.score[0]} - ${g.score[1]} ${T(g.home)}`;
-      const title = r === 'W' ? (it ? `Vittoria ${T(team)}!` : `${T(team)} win!`) : r === 'L' ? (it ? `Sconfitta ${T(team)}` : `${T(team)} lose`) : (it ? 'Partita interrotta' : 'Game stopped');
+      const title = r === 'W' ? (it ? `Vittoria ${T(team)}!` : `Win for ${T(team)}!`) : r === 'L' ? (it ? `Sconfitta ${T(team)}` : `Loss for ${T(team)}`) : (it ? 'Partita interrotta' : 'Game stopped');
       return { title, body: pre + s + (g.note ? ` (${g.note[lang]})` : '') };
     }
     if (n.kind === 'cancelled') return { title: g.status === 'postponed' ? (it ? 'Partita rinviata' : 'Game postponed') : (it ? 'Partita non disputata' : 'Game not played'), body: `${pre}${vs}, ${when}${g.note ? ` (${g.note[lang]})` : ''}` };
-    if (n.kind === 'moved') return { title: it ? 'Partita cambiata' : 'Game changed', body: `${pre}${vs}: ${when}, ${hour}. ${place}` };
-    return { title: vs, body: `${pre}${when}, ${hour}. ${place}` };
+    if (n.kind === 'moved') return { title: it ? 'Partita cambiata' : 'Game changed', body: it ? `${pre}${vs} ora si gioca ${when}${hour}. Il campo è ${place}.` : `${pre}${vs} is now on ${when}${hour}. The field is ${place}.` };
+    return { title: vs, body: `${pre}${when.replace(/^./, c => c.toUpperCase())}${hour}. ${place}` };
   }
 
-  root.Logic = { seasonOver, planned, planDate, slotName, outlookText, TOWARDS, wantedKind: k => k === 'cancelled' ? 'moved' : k === 'next' ? 'soon' : k, rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
+  root.Logic = { seasonOver, planned, planDate, slotName, outlookText, rivalInfo, rivalText, finished, onDay, untilDay, dayName, inOpen: (comp, games, id) => games.filter(inGroup(comp, id)).filter(g => g.status === 'scheduled' && !g.idle), TOWARDS, wantedKind: k => k === 'cancelled' ? 'moved' : k === 'next' ? 'soon' : k, rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
 })(typeof self !== 'undefined' ? self : globalThis);

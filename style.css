@@ -87,3 +87,4 @@ header{max-width:680px}
 .last .kick{grid-column:1/-1;margin-bottom:2px;color:var(--soft)}.last .kick::first-letter{text-transform:uppercase}.last .t.mine{color:var(--acc)}.stakes{padding:12px 16px 0}.stakes p+p{margin-top:4px}.sheet a:not(.btn),dialog a:not(.btn){color:var(--acc)}
 .none .lead,section>.lead{font-size:19px;margin-bottom:8px}.last.plan{grid-template-columns:minmax(0,1fr)}.none .btn{color:#fff}
 .recap{display:block;padding:0;margin-top:4px;text-align:start;text-decoration:underline;text-underline-offset:3px}.none .recap{color:var(--hi)}
+.fine{margin-top:10px;opacity:.85}

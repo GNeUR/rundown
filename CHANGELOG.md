@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 - 2026-12-30
+- The next opponent is named only when it is certain. Until then the app says which games of the other group are still to be played
+- When the opponent becomes known the first screen and an alert explain how that team got there
+- All texts and alerts rewritten as plain sentences, in Italian and in English
+- Italian now says playoff and playout, English says relegation playoffs
+
 ## 0.11.0 - 2026-12-30
 - When a team has played its last regular season game, the app says what comes next without waiting for the schedule: the round it goes to, the opponent or the place it will come from, and the date in the FIBS rules
 - If the season ends there, or the group is still playing, it says that instead of "No games scheduled"
