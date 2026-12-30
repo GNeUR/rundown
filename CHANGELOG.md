@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 - 2026-12-30
+- When a team has played its last regular season game, the app says what comes next without waiting for the schedule: the round it goes to, the opponent or the place it will come from, and the date in the FIBS rules
+- If the season ends there, or the group is still playing, it says that instead of "No games scheduled"
+- Fixed: the note on who wins a semifinal or quarterfinal named the wrong next opponent
+- When the season is over the first screen says how it went for your team, looks ahead to next year and links to a full recap: your path, promotions, relegations, champions
+- Playoffs page: pairings set by the rules shown before the games are out
+- New alert when your team finishes in a place that leads to the playoffs or relegation playoffs
+
 ## 0.10.0 - 2026-12-29
 - After the regular season every game says what it is: semifinal, final, promotion or relegation playoff, and which game of the series
 - Series score, and what happens to who wins and who loses, on the first screen and in each game

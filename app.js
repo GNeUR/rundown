@@ -7,10 +7,11 @@
 {
 const L = Logic, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const VERSION = '0.10.0';
+const VERSION = '0.11.0';
 
 const TXT = {
-  it: { home: 'Squadra', groups: 'Gironi', bracket: 'Dopo la stagione regolare', openBracket: 'Tutte le sfide', ifNeeded: 'solo se serve', bestOf: n => `Al meglio delle ${n} partite`, wonGames: 'partite vinte', howTitle: 'Come funziona', earnedUp: to => `Promozione in ${to}`, earnedDown: to => `Retrocessione in ${to}`, champ: 'Campione d’Italia', rulesSrc: 'Regolamento FIBS della stagione', onField: 'Promozioni e retrocessioni sono quelle decise sul campo: rinunce e ripescaggi possono cambiare le squadre iscritte l’anno dopo.', notYet: 'Le squadre si conoscono alla fine della stagione regolare.', ifWin: 'Se vince', ifLose: 'Se perde', series_: 'La sfida', winners: 'Chi vince', losers: 'Chi perde',
+  it: { home: 'Squadra', yearOver: y => `Stagione ${y} finita`, seeYou: y => `Ci vediamo nel ${y}! Siamo in attesa del calendario FIBS: quando esce lo trovi qui.`, goesOn: l => `La ${l} però non è finita: ci sono ancora sfide da seguire.`, recapLink: y => `Rivedi tutta la stagione ${y}`, recap: y => `Riepilogo ${y}`, recapTeam: 'La tua stagione', recapLeague: l => `Com’è finita la ${l}`, allTables: 'Classifiche dei gironi',
+    ending: { title: () => 'Campioni d’Italia!', up: (r, to) => `Promozione in ${to}, conquistata contro ${r}. Che stagione!`, safe: r => `Salvezza conquistata ai play-out contro ${r}.`, down: (r, to) => r ? `Retrocessione in ${to} dopo i play-out contro ${r}. Si riparte da qui.` : `Retrocessione in ${to}. Si riparte da qui.`, out: { quarter: r => `Il cammino si è fermato ai quarti di finale, contro ${r}.`, semi: r => `Il cammino si è fermato in semifinale, contro ${r}.`, final: r => `Arrivata fino alla finale, persa contro ${r}.`, series: r => `Arrivata fino alla finale scudetto, persa contro ${r}.`, promo: r => `Arrivata ai playoff promozione, persi contro ${r}.`, playoff: r => `Arrivata ai playoff promozione, persi contro ${r}.` } }, overSeason: 'Stagione finita', overRegular: 'Stagione regolare finita', overTip: 'Quando esce il calendario della prossima stagione lo trovi qui.', overAt: (p, g) => `${p}° posto nel ${g}.`, overStay: 'In base alla classifica la stagione finisce qui: niente playoff né play-out.', overSkipped: 'È un posto che porta alle fasi finali, ma nel calendario FIBS al suo posto c’è un’altra squadra.', waitTip: g => `La posizione definitiva si saprà quando finiscono le altre partite del ${g}.`, tieTip: (p, g) => `${p}° posto a pari merito nel ${g}: chi passa lo decide la FIBS con il regolamento.`, direct: 'Ammessa direttamente dal regolamento.', notOfficial: 'Il calendario ufficiale con campi e orari deve ancora uscire. Rinunce, recuperi o parità possono cambiare gli abbinamenti.', guessed: 'In questa prova il giorno in cui esce il calendario è stimato.', awaitRival: 'Avversaria', plan: 'Abbinamenti previsti dal regolamento', planGame: d => `Gara 1 prevista il ${d}`, forNow: n => `al momento ${n}`, notYetNext: 'Le squadre si conoscono quando finisce il turno prima.', groups: 'Gironi', bracket: 'Dopo la stagione regolare', openBracket: 'Tutte le sfide', ifNeeded: 'solo se serve', bestOf: n => `Al meglio delle ${n} partite`, wonGames: 'partite vinte', howTitle: 'Come funziona', earnedUp: to => `Promozione in ${to}`, earnedDown: to => `Retrocessione in ${to}`, champ: 'Campione d’Italia', rulesSrc: 'Regolamento FIBS della stagione', onField: 'Promozioni e retrocessioni sono quelle decise sul campo: rinunce e ripescaggi possono cambiare le squadre iscritte l’anno dopo.', notYet: 'Le squadre si conoscono alla fine della stagione regolare.', ifWin: 'Se vince', ifLose: 'Se perde', series_: 'La sfida', winners: 'Chi vince', losers: 'Chi perde',
     leads: (n, a, b) => `${n} avanti ${a} a ${b}`, tied: (a, b) => a + b ? `In parità, ${a} a ${b}` : 'Ancora da iniziare', wonBy: (n, a, b) => `Vinta da ${n}, ${a} a ${b}`,
     dest: { next: { semi: 'va in semifinale', final: 'va in finale', series: 'va in finale scudetto' }, up: x => `sale in ${x}`, down: x => `scende in ${x}`, stay: x => `resta in ${x}`, title: 'è campione d’Italia' }, meets: r => r.length > 1 ? `, contro la vincente tra ${r[0]} e ${r[1]}` : r.length ? `, contro ${r[0]}` : '',
     fate: { playing: { quarter: 'Ai quarti di finale', semi: 'In semifinale', final: 'In finale', series: 'In finale scudetto', promo: 'Ai playoff promozione', playoff: 'Ai playoff promozione', playout: 'Ai play-out salvezza' }, out: { quarter: 'Eliminata ai quarti', semi: 'Eliminata in semifinale', final: 'Finale persa', series: 'Finale scudetto persa', promo: 'Playoff persi', playoff: 'Playoff persi' }, safe: 'Salva ai play-out' }, games: 'Partite', table: 'Classifica', news: 'Avvisi', settings: 'Opzioni', replay: 'Prova con la stagione 2026', prev: 'Giorno precedente', next: 'Giorno successivo', goGame: 'Vai alla prossima partita',
@@ -20,7 +21,8 @@ const TXT = {
     h2h: 'Precedenti in stagione', noH2h: 'Nessun precedente in questa stagione.', close: 'Chiudi', choose: 'Scegli la tua squadra', lang: 'Lingua', nTitle: 'Notifiche sul telefono', soon: 'Partita in arrivo (il giorno prima)', result: 'Risultato finale', moved: 'Rinvii e cambi di orario o campo',
     nOn: 'Attiva le notifiche', nTest: 'Invia una notifica di prova', nInstall: 'Le notifiche funzionano quando l’app è installata sul telefono. Qui le vedi come messaggi in basso.', nDenied: 'Le notifiche sono bloccate. Riattivale nelle impostazioni del telefono, alla voce Rundown.', nReplay: 'In questa prova arrivano quando avanzi di giorno. Con la stagione vera, il telefono controlla da solo circa due volte al giorno.', nLive: 'Il telefono controlla da solo circa due volte al giorno, anche con l’app chiusa.', nNoBg: 'Questo browser non controlla in background: gli avvisi arrivano quando apri l’app.',
     testT: 'Rundown è pronta', testB: 'Le notifiche funzionano su questo telefono.', empty: 'Ancora nessun avviso. Il primo arriva il giorno prima della partita.', ver: 'Versione', vLatest: 'È la più recente.', vNew: 'È uscita la', vCheck: 'Controllo aggiornamenti…', vOff: 'Senza connessione non posso controllare se è la più recente.', vGo: 'Aggiorna', vWait: 'Aggiornamento…', about: 'Informazioni', aboutT: 'App gratuita per appassionati, senza pubblicità e senza account. La squadra scelta resta su questo telefono. Prototipo fatto da appassionati: non è un’app ufficiale e non è legata alla FIBS né alle società. I dati possono contenere errori: fa fede il sito FIBS.', src: 'Dati: fibs.it, aggiornati al', fail: 'Dati non disponibili. Controlla la connessione e riapri l’app.' },
-  en: { home: 'Team', groups: 'Groups', bracket: 'After the regular season', openBracket: 'All series', ifNeeded: 'only if needed', bestOf: n => `Best of ${n} games`, wonGames: 'games won', howTitle: 'How it works', earnedUp: to => `Promoted to ${to}`, earnedDown: to => `Relegated to ${to}`, champ: 'Champions of Italy', rulesSrc: 'FIBS rules of the season', onField: 'Promotions and relegations are those decided on the field: withdrawals and replacements can change the teams entered the year after.', notYet: 'The teams are known at the end of the regular season.', ifWin: 'With a win', ifLose: 'With a loss', series_: 'The series', winners: 'The winner', losers: 'The loser',
+  en: { home: 'Team', yearOver: y => `The ${y} season is over`, seeYou: y => `See you in ${y}! We are waiting for the FIBS schedule: it will appear here once it is out.`, goesOn: l => `${l} is not over yet: there are still series to follow.`, recapLink: y => `Look back at the whole ${y} season`, recap: y => `${y} recap`, recapTeam: 'Your season', recapLeague: l => `How ${l} ended`, allTables: 'Group tables',
+    ending: { title: () => 'Champions of Italy!', up: (r, to) => `Promoted to ${to} after beating ${r}. What a season!`, safe: r => `Stayed up through the relegation playoffs against ${r}.`, down: (r, to) => r ? `Relegated to ${to} after the playoffs against ${r}. Time to start again.` : `Relegated to ${to}. Time to start again.`, out: { quarter: r => `The run ended in the quarterfinals, against ${r}.`, semi: r => `The run ended in the semifinals, against ${r}.`, final: r => `All the way to the final, lost to ${r}.`, series: r => `All the way to the title series, lost to ${r}.`, promo: r => `Reached the promotion playoffs, lost to ${r}.`, playoff: r => `Reached the promotion playoffs, lost to ${r}.` } }, overSeason: 'Season over', overRegular: 'Regular season over', overTip: 'Next season’s schedule will appear here once it is out.', overAt: (p, g) => `No. ${p} in ${g}.`, overStay: 'By the table the season ends here: no promotion or relegation playoffs.', overSkipped: 'This place leads to the playoffs, but the FIBS schedule has another team instead.', waitTip: g => `The final place will be known once the other games of ${g} are played.`, tieTip: (p, g) => `Level at No. ${p} in ${g}: FIBS decides who goes through, by its rules.`, direct: 'Admitted directly by the rules.', notOfficial: 'The official schedule, with fields and times, is not out yet. Withdrawals, make-up games or ties can change the pairings.', guessed: 'In this replay the day the schedule comes out is an estimate.', awaitRival: 'Opponent', plan: 'Pairings set by the rules', planGame: d => `Game 1 planned for ${d}`, forNow: n => `for now ${n}`, notYetNext: 'The teams are known once the round before is over.', groups: 'Groups', bracket: 'After the regular season', openBracket: 'All series', ifNeeded: 'only if needed', bestOf: n => `Best of ${n} games`, wonGames: 'games won', howTitle: 'How it works', earnedUp: to => `Promoted to ${to}`, earnedDown: to => `Relegated to ${to}`, champ: 'Champions of Italy', rulesSrc: 'FIBS rules of the season', onField: 'Promotions and relegations are those decided on the field: withdrawals and replacements can change the teams entered the year after.', notYet: 'The teams are known at the end of the regular season.', ifWin: 'With a win', ifLose: 'With a loss', series_: 'The series', winners: 'The winner', losers: 'The loser',
     leads: (n, a, b) => `${n} lead ${a}-${b}`, tied: (a, b) => a + b ? `Tied ${a}-${b}` : 'Not started yet', wonBy: (n, a, b) => `${n} won it ${a}-${b}`,
     dest: { next: { semi: 'goes to the semifinals', final: 'goes to the final', series: 'goes to the title series' }, up: x => `goes up to ${x}`, down: x => `goes down to ${x}`, stay: x => `stays in ${x}`, title: 'is champion of Italy' }, meets: r => r.length > 1 ? `, against the winner of ${r[0]} and ${r[1]}` : r.length ? `, against ${r[0]}` : '',
     fate: { playing: { quarter: 'In the quarterfinals', semi: 'In the semifinals', final: 'In the final', series: 'In the title series', promo: 'In the promotion playoffs', playoff: 'In the promotion playoffs', playout: 'In the relegation playoffs' }, out: { quarter: 'Out in the quarterfinals', semi: 'Out in the semifinals', final: 'Lost the final', series: 'Lost the title series', promo: 'Lost the playoffs', playoff: 'Lost the playoffs' }, safe: 'Safe after the relegation playoffs' }, games: 'Games', table: 'Table', news: 'Alerts', settings: 'Settings', replay: 'Trying it on the 2026 season', prev: 'Previous day', next: 'Next day', goGame: 'Go to next game',
@@ -94,8 +96,8 @@ const gameRow = (g, showDate) => {
 // After the regular season: which series, what it is worth, how it ended.
 const stageOf = g => L.stage(g, prefs.lang), allSeries = () => L.seriesOf(comp, games), seriesFor = g => g.phase === 'regular' ? null : allSeries().find(s => s.games.some(x => x.id === g.id));
 const stageNote = g => { const s = seriesFor(g); return s ? stageOf(g) + (L.ifNeeded(s, g) ? `, ${t().ifNeeded}` : '') : ''; };
-const fateText = f => !f ? '' : f.kind === 'up' ? t().earnedUp(f.to) : f.kind === 'down' ? t().earnedDown(f.to) : f.kind === 'title' ? t().champ : f.kind === 'safe' ? t().fate.safe : t().fate[f.kind === 'through' ? 'playing' : f.kind][f.phase];
-const fateTag = k => { const f = L.fate(comp, games, k, replay); return f ? `<small class="fate ${f.kind}">${esc(fateText(f))}</small>` : ''; };
+const fateText = f => !f || ['wait', 'tie', 'end'].includes(f.kind) ? '' : f.kind === 'next' ? L.TOWARDS[prefs.lang][f.phase] : f.kind === 'up' ? t().earnedUp(f.to) : f.kind === 'down' ? t().earnedDown(f.to) : f.kind === 'title' ? t().champ : f.kind === 'safe' ? t().fate.safe : t().fate[f.kind === 'through' ? 'playing' : f.kind][f.phase];
+const fateTag = k => { const f = L.fate(comp, games, k, replay), x = fateText(f); return x ? `<small class="fate ${f.kind}">${esc(fateText(f))}</small>` : ''; };
 const destination = (o, rivals) => { const d = t().dest; return o.next ? d.next[o.next] + t().meets(rivals.map(k => team(k).short)) : o.title ? d.title : o.up ? d.up(o.up) : o.down ? d.down(o.down) : d.stay(o.stay); };
 const seriesState = s => { const [a, b] = s.wins, hi = Math.max(a, b), lo = Math.min(a, b), n = team(s.teams[a >= b ? 0 : 1]).short; return s.winner ? t().wonBy(n, hi, lo) : a === b ? t().tied(a, b) : t().leads(n, hi, lo); };
 // Stakes, in the words of the team followed when it is playing.
@@ -106,12 +108,45 @@ const stakes = s => {
   return `<div class="stakes">${s.winner ? line(team(s.winner).short, s.rule.win) + line(team(s.loser).short, s.rule.lose) : line(me ? t().ifWin : t().winners, s.rule.win) + line(me ? t().ifLose : t().losers, s.rule.lose)}</div>`;
 };
 const seriesCard = (s, title) => `<button class="last" data-series="${esc(s.key)}"><span class="kick small">${esc((title ? title + ', ' : '') + t().wonGames)}</span>${s.teams.map((k, i) => { const d = s.loser === k ? 'dim' : ''; return `<span class="t side ${d} ${isMine(k) ? 'mine' : ''}">${badge(k, 32)}${esc(team(k).short)}</span><span class="n ${d}">${num(s.wins[i])}</span>`; }).join('')}<span class="foot small"><b>${esc(seriesState(s))}</b>${s.rule ? `<br><span class="soft">${esc(t().bestOf(s.rule.best))}</span>` : ''}</span></button>`;
+// No games on the schedule: what the rules and the table already say about what comes next.
+const sentence = s => s.replace(/^./, c => c.toUpperCase());
+const slotText = s => sentence(L.slotName(comp, s, prefs.lang));
+const ending = f => { const e = t().ending, r = f.rival && team(f.rival).short; return f.kind === 'end' ? t().overAt(f.pos, groupName(f.group)) : f.kind === 'out' ? e.out[f.phase](r) : e[f.kind](r, f.to); };
+function whatNext(f) {
+  if (!f) return { title: t().noNext, text: [t().noNextTip] };
+  const g = f.group && groupName(f.group), at = f.pos ? t().overAt(f.pos, g) : '';
+  if (f.kind === 'next') return { title: fateText(f), lead: `${at || t().direct} ${L.outlookText(comp, f, prefs.lang)}`, text: [t().notOfficial, replay ? t().guessed : ''], more: true };
+  if (f.kind === 'through') { const d = L.planDate(comp, f.phase, prefs.lang), r = L.nextRivals(comp, allSeries(), f.series).map(k => team(k).short); return { title: fateText(f), lead: `${r.length ? `${t().awaitRival}: ${r.join(prefs.lang === 'it' ? ' o ' : ' or ')}. ` : ''}${d ? t().planGame(d) + '.' : ''}`, text: [t().notOfficial, replay ? t().guessed : ''], more: true }; }
+  if (f.kind === 'wait') return { title: t().overRegular, text: [t().waitTip(g)] };
+  if (f.kind === 'tie') return { title: t().overRegular, text: [t().tieTip(f.pos, g)], more: true };
+  if (f.kind === 'playing') return { title: t().noNext, text: [t().noNextTip] };
+  // This team is done. Until the league is done too, point to the series still open; then say goodbye until next year.
+  const over = L.seasonOver(comp, games), lead = ending(f);
+  if (over) return { title: t().yearOver(comp.season), lead, text: [f.skipped ? t().overSkipped : '', t().seeYou(comp.season + 1)], recap: true };
+  return { title: t().overSeason, lead, text: [f.kind === 'end' ? (f.skipped ? t().overSkipped : t().overStay) : '', t().goesOn(comp.league)], more: true };
+}
+const nextBlock = (f, button) => { const x = whatNext(f); return `${x.lead ? `<p class="lead">${esc(x.lead)}</p>` : ''}<p>${esc(x.text.filter(Boolean).join(' '))}</p>${button && x.more ? `<button class="btn wide" data-act="bracket" style="margin-top:16px">${t().openBracket}</button>` : ''}${button && x.recap ? `<button class="text recap" data-act="recap">${esc(t().recapLink(comp.season))}</button>` : ''}`; };
+const planCard = s => `<div class="last plan">${s.slots.map(x => `<span class="t side">${x.team ? badge(x.team, 32) : ''}<span class="${x.team && isMine(x.team) ? 'mine' : ''}">${esc(slotText(x))}${x.leader ? `<small class="fate">${esc(t().forNow(team(x.leader).short))}</small>` : ''}</span></span>`).join('')}</div>`;
+const planDay = p => { const d = L.planDate(comp, p, prefs.lang); return d ? t().planGame(d) + '. ' : ''; };
 function finalsView() {
   const r = L.rules(comp), all = allSeries(), words = r?.[prefs.lang], phases = r ? Object.keys(r.phases) : [...new Set(all.map(s => s.phase))];
+  const planOf = (p, some) => { const y = L.planned(comp, games, p, replay); return y.length ? `<h3 class="day">${t().plan}</h3><p class="soft small" style="margin-bottom:10px">${esc(planDay(p) + t().notOfficial)}</p>${y.map(planCard).join('')}` : some ? '' : `<p class="soft">${esc(planDay(p))}${r?.seeds && !r.seeds[p] ? t().notYetNext : t().notYet}</p>`; };
   const ends = Object.keys(comp.teams).map(k => ({ k, f: L.fate(comp, games, k, replay) })), list = (kind, title) => { const x = ends.filter(e => e.f?.kind === kind); return x.length ? `<section><h2>${esc(title(x[0].f.to))}</h2>${x.map(e => `<button class="pick" data-open="${esc(e.k)}">${badge(e.k, 32)}<span class="${isMine(e.k) ? 'mine' : ''}">${esc(team(e.k).short)}</span></button>`).join('')}</section>` : ''; };
   return `${words ? `<section><h2>${t().howTitle}</h2><p>${esc(words.intro)}</p></section>` : ''}${list('title', () => t().champ)}${list('up', t().earnedUp)}${list('down', t().earnedDown)}
-  ${phases.map(p => { const x = all.filter(s => s.phase === p); return `<section><h2>${esc(t()[p])}</h2>${words ? `<p class="soft" style="margin-bottom:12px">${esc(words[p])}</p>` : ''}${x.map(s => seriesCard(s)).join('') || `<p class="soft">${t().notYet}</p>`}</section>`; }).join('')}
+  ${phases.map(p => { const x = all.filter(s => s.phase === p); return `<section><h2>${esc(t()[p])}</h2>${words ? `<p class="soft" style="margin-bottom:12px">${esc(words[p])}</p>` : ''}${x.map(s => seriesCard(s)).join('')}${planOf(p, x.length)}</section>`; }).join('')}
   ${r ? `<p class="soft small" style="margin-top:20px">${t().onField} <a href="${esc(r.doc)}" target="_blank" rel="noopener noreferrer">${t().rulesSrc}</a>.</p>` : ''}`;
+}
+// The season once it is over: the team's path, then how the league ended. Everything comes from the published tables and results.
+const outcomes = () => {
+  const ends = Object.keys(comp.teams).map(k => ({ k, f: L.fate(comp, games, k, replay) }));
+  return [['title', () => t().champ], ['up', t().earnedUp], ['down', t().earnedDown]].map(([kind, title]) => { const x = ends.filter(e => e.f?.kind === kind); return x.length ? `<h3>${esc(title(x[0].f.to))}</h3>${x.map(e => `<button class="pick" data-open="${esc(e.k)}">${badge(e.k, 32)}<span class="${isMine(e.k) ? 'mine' : ''}">${esc(team(e.k).short)}</span></button>`).join('')}` : ''; }).join('');
+};
+function recapSheet() {
+  const k = prefs.team, own = team(k).group, r = L.standings(comp, games, own, replay).find(x => x.team === k), f = L.fate(comp, games, k, replay), path = allSeries().filter(s => s.teams.includes(k));
+  sheet(`<div class="side club">${badge(k, 56)}<p><b>${esc(team(k).short)}</b>${r ? `<br>${esc(t().place(r.pos, groupName(own)))}, ${esc(t().record(r.w, r.l))}` : ''}</p></div>
+  ${f && f.kind !== 'end' ? `<p class="lead" style="margin-top:12px">${esc(ending(f))}</p>` : ''}${path.length ? `<h3>${t().recapTeam}</h3>${path.map(s => seriesCard(s, L.STAGE[prefs.lang][s.phase])).join('')}` : ''}
+  <h3>${esc(t().recapLeague(comp.league))}</h3><p class="soft">${esc(L.rules(comp)[prefs.lang].intro)}</p>${outcomes()}
+  <div class="acts" style="margin-top:20px"><button class="btn" data-act="bracket">${t().openBracket}</button><button class="btn" data-act="mytable">${t().allTables}</button></div>`, t().recap(comp.season));
 }
 function seriesSheet(key) {
   const s = allSeries().find(x => x.key === key); if (!s) return;
@@ -133,8 +168,8 @@ const views = {
     const rows = st.map((x, i) => ({ team: x.team, pos: x.pos || i + 1, cells: [`${x.w} - ${x.l}`] })), short = rows.filter((x, i) => i < 3 || x.team === prefs.team);
     return page(n
       ? `${stageNote(n) ? `<p class="stagetop">${esc(stageNote(n))}</p>` : ''}<div class="when"><b>${esc(long(n.date).replace(/^./, c => c.toUpperCase()))}</b><span>${esc(when(n.date))}</span></div><h1 class="names" style="font:inherit" aria-label="${esc(team(n.away).short)} @ ${esc(team(n.home).short)}">${bigName(n.away)}${bigName(n.home)}</h1><div class="at"><strong class="${n.time ? '' : 'word'}">${esc(n.time || t().after1)}</strong><span>${esc(L.placeText(venue(n)))}</span></div>${acts(n)}`
-      : `<div class="none"><h1>${t().noNext}</h1><p>${t().noNextTip}</p></div>`,
-    `${sr || f ? `<section><div class="head"><h2>${esc(fateText(f) || L.STAGE[prefs.lang][sr.phase])}</h2><button class="text" data-act="bracket">${t().openBracket}</button></div>${sr ? seriesCard(sr, L.STAGE[prefs.lang][sr.phase]) + stakes(sr) : ''}</section>` : ''}
+      : `<div class="none"><h1>${esc(whatNext(f).title)}</h1>${nextBlock(f, true)}</div>`,
+    `${sr || fateText(f) && f.kind !== 'next' || n && f?.kind === 'next' ? `<section><div class="head"><h2>${esc(fateText(f) || L.STAGE[prefs.lang][sr.phase])}</h2><button class="text" data-act="bracket">${t().openBracket}</button></div>${sr ? seriesCard(sr, L.STAGE[prefs.lang][sr.phase]) + stakes(sr) : ''}</section>` : ''}
     ${round.length ? `<section><div class="head"><h2>${t().round}</h2><button class="text" data-act="results">${t().allRes}</button></div>${mine.map(card).join('')}${rest.map(g => gameRow(g, true)).join('')}</section>` : `<section><h2>${t().round}</h2><p class="soft">${t().noLast}</p></section>`}
     ${l && !mine.includes(l) ? `<section><h2>${t().last}</h2>${card(l)}</section>` : ''}
     ${own ? `<section><div class="head"><h2>${esc(groupName(own))}</h2><button class="text" data-act="mytable">${t().full}</button></div>${short.length ? `<table><tbody>${tableRows(short)}</tbody></table>` : `<p class="soft">${t().noTable}</p>`}</section>` : ''}
@@ -149,8 +184,13 @@ const views = {
       if (k !== key) { out += `<h3 class="day">${esc(k)}</h3>`; key = k; }
       out += gameRow(g, !all);
     }
+    const emptyComing = () => {
+      if (!all) { const f = L.fate(comp, games, prefs.team, replay); return `<section><h2>${esc(whatNext(f).title)}</h2>${nextBlock(f, true)}</section>`; }
+      const plans = view.group === 'finals' && L.rules(comp) ? Object.keys(L.rules(comp).phases).filter(p => L.planned(comp, games, p, replay).length) : [];
+      return plans.map(p => `<section><h2>${esc(t()[p])}</h2><p class="soft" style="margin-bottom:12px">${esc(planDay(p) + t().notOfficial)}</p>${L.planned(comp, games, p, replay).map(planCard).join('')}</section>`).join('') || `<section><p class="soft">${t().noNext}</p></section>`;
+    };
     if (list.length > shown) out += `<button class="btn wide" data-act="more" style="margin-top:16px">${t().more}</button>`;
-    return page(seg('list', ['coming', 'played'], listing) + seg('scope', ['mine', 'all'], scope) + (all ? viewButton() : ''), out || `<section><p class="soft">${listing === 'coming' ? t().noNext : t().noPlayed}</p></section>`);
+    return page(seg('list', ['coming', 'played'], listing) + seg('scope', ['mine', 'all'], scope) + (all ? viewButton() : ''), out || (listing === 'coming' ? emptyComing() : `<section><p class="soft">${t().noPlayed}</p></section>`));
   },
   table() {
     const p = r => prefs.lang === 'it' ? Math.round(r.pct * 1000) : r.pct.toFixed(3).replace(/^0/, '');
@@ -228,7 +268,7 @@ function teamSheet(k) {
   ${isMine(k) ? `<p class="soft">${t().following}</p>` : `<button class="btn go wide" data-team="${esc(k)}" data-of="${comp.id}">${t().follow}</button>`}
   ${next.length ? `<h3>${t().coming}</h3>${next.map(g => gameRow(g, true)).join('')}` : ''}<h3>${t().played}</h3>${done.map(g => gameRow(g, true)).join('') || `<p class="soft">${t().noPlayed}</p>`}`, x.short);
 }
-const wanted = n => prefs.kinds[n.kind === 'cancelled' ? 'moved' : n.kind];
+const wanted = n => prefs.kinds[L.wantedKind(n.kind)];
 
 function draw(keepScroll) {
   const y = scrollY; try { sessionStorage.setItem('rundown.tab', tab); } catch { /* storage off */ }
@@ -295,7 +335,7 @@ document.addEventListener('click', async e => {
   if (d.tab) { tab = d.tab; shown = 60; draw(); if (tab === 'settings') checkVersion(); }
   else if (d.themePick) { prefs.theme = d.themePick; draw(true); await savePrefs(); }
   else if (d.list) { listing = d.list; shown = 60; draw(); }
-  else if (d.act === 'results' || d.act === 'mytable') { view = { league: prefs.league, group: my.teams[prefs.team].group || 'finals' }; shown = 60; if (d.act === 'mytable') tab = 'table'; else { tab = 'games'; scope = 'all'; listing = 'played'; } draw(); }
+  else if (d.act === 'results' || d.act === 'mytable') { view = { league: prefs.league, group: my.teams[prefs.team].group || 'finals' }; shown = 60; if (d.act === 'mytable') { tab = 'table'; $('sheet').close(); } else { tab = 'games'; scope = 'all'; listing = 'played'; } draw(); }
   else if (d.scope) { scope = d.scope; shown = 60; draw(); }
   else if (d.act === 'more') { shown += 100; draw(true); }
   else if (d.act === 'view') viewSheet();
@@ -307,7 +347,8 @@ document.addEventListener('click', async e => {
   else if (d.game) gameSheet(d.game);
   else if (d.series) seriesSheet(d.series);
   else if (d.part) { const own = view.league === prefs.league && my.teams[prefs.team].group; view = { ...view, group: d.part === 'finals' ? 'finals' : own || 'all' }; draw(); }
-  else if (d.act === 'bracket') { view = { league: prefs.league, group: 'finals' }; tab = 'table'; draw(); }
+  else if (d.act === 'recap') recapSheet();
+  else if (d.act === 'bracket') { $('sheet').close(); view = { league: prefs.league, group: 'finals' }; tab = 'table'; draw(); }
   else if ('close' in d) $('sheet').close();
   else if (d.team) await follow(d.of, d.team);
   else if (d.lang) { prefs.lang = d.lang; await savePrefs(); draw(true); }

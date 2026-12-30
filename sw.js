@@ -5,7 +5,7 @@
    See the LICENSE file or <https://www.gnu.org/licenses/>.
    SPDX-License-Identifier: GPL-3.0-or-later */
 importScripts('rules.js', 'logic.js');
-const VERSION = '0.10.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
+const VERSION = '0.11.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
 const FILES = ['./', 'index.html', 'style.css', 'rules.js', 'logic.js', 'app.js', 'manifest.webmanifest', 'data/index.json',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2', 'fonts/big-shoulders-display-latin-900-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'];
@@ -61,7 +61,7 @@ async function check() {
     const comp = await getJSON(entry.file);
     if (!comp || !comp.teams[prefs.team]) continue;
     const games = Logic.seasonAt(comp, today, false), old = seen[comp.id] || { ids: [], games: {} };
-    const list = Logic.notices(comp, games, prefs.team, today, false, old.games).filter(n => prefs.kinds[n.kind === 'cancelled' ? 'moved' : n.kind] && !old.ids.includes(n.id));
+    const list = Logic.notices(comp, games, prefs.team, today, false, old.games).filter(n => prefs.kinds[Logic.wantedKind(n.kind)] && !old.ids.includes(n.id));
     for (const n of list) {
       const t = Logic.noticeText(n, comp, prefs.team, prefs.lang);
       await self.registration.showNotification(t.title, { body: t.body, tag: n.id, icon: 'icons/icon-192.png', badge: 'icons/badge.png', lang: prefs.lang });
