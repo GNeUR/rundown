@@ -28,6 +28,15 @@
     return no;
   }
 
+  // Games without a time are played right after another one of the same teams that day.
+  // The number of that game: its place in the series, or 1 for the first of a regular season doubleheader. Null if there is none.
+  function follows(comp, no, g) {
+    if (g.time) return null;
+    const p = comp.games.filter(x => x.id !== g.id && x.time && x.date === g.date && x.phase === g.phase && has(x, g.away) && has(x, g.home)).sort(byDate).pop();
+    return p ? no[p.id]?.no || 1 : null;
+  }
+  const timeText = (g, lang) => g.time || (g.after ? (lang === 'it' ? `dopo gara ${g.after}` : `after game ${g.after}`) : lang === 'it' ? 'orario da definire' : 'time to be set');
+
   // The series played after the regular season, in order, with games won so far.
   function seriesOf(comp, games) {
     const map = new Map(), r = rules(comp);
@@ -121,7 +130,7 @@
       .filter(g => !replay || ((!g.since || g.since <= today) && !(no[g.id]?.after >= today)))
       .map(g => {
         const future = replay && g.date >= today;
-        return { ...g, no: no[g.id]?.no, idle: future && g.status === 'cancelled', status: future ? 'scheduled' : g.status, score: future ? null : g.score, note: future ? null : g.note };
+        return { ...g, no: no[g.id]?.no, after: follows(comp, no, g), idle: future && g.status === 'cancelled', status: future ? 'scheduled' : g.status, score: future ? null : g.score, note: future ? null : g.note };
       })
       .sort(byDate);
     // Once a series is won, the games left in it are not played.
@@ -253,7 +262,7 @@
     const g = n.game, it = lang === 'it', v = comp.venues[g.venue], T = t => comp.teams[t].short;
     const vs = `${T(g.away)} @ ${T(g.home)}`;
     const when = new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(g.date)));
-    const hour = g.time ? (it ? ` alle ${g.time}` : ` at ${g.time}`) : it ? ', dopo gara 1' : ', after game 1';
+    const hour = g.time ? (it ? ` alle ${g.time}` : ` at ${g.time}`) : `, ${timeText(g, lang)}`;
     const place = placeText(v), st = stage(g, lang), pre = st ? st + '. ' : '';
     if (n.kind === 'result') {
       const r = outcome(g, team), s = `${T(g.away)} ${g.score[0]} - ${g.score[1]} ${T(g.home)}`;
@@ -265,5 +274,5 @@
     return { title: vs, body: `${pre}${when.replace(/^./, c => c.toUpperCase())}${hour}. ${place}` };
   }
 
-  root.Logic = { seasonOver, planned, planDate, slotName, outlookText, rivalInfo, rivalText, finished, onDay, untilDay, dayName, inOpen: (comp, games, id) => games.filter(inGroup(comp, id)).filter(g => g.status === 'scheduled' && !g.idle), TOWARDS, wantedKind: k => k === 'cancelled' ? 'moved' : k === 'next' ? 'soon' : k, rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
+  root.Logic = { timeText, seasonOver, planned, planDate, slotName, outlookText, rivalInfo, rivalText, finished, onDay, untilDay, dayName, inOpen: (comp, games, id) => games.filter(inGroup(comp, id)).filter(g => g.status === 'scheduled' && !g.idle), TOWARDS, wantedKind: k => k === 'cancelled' ? 'moved' : k === 'next' ? 'soon' : k, rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
 })(typeof self !== 'undefined' ? self : globalThis);

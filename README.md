@@ -25,6 +25,7 @@ Il prototipo ripercorre la stagione **2026** di tutta Italia: **Serie A Gold, Se
 - **Classifica:** la situazione di ogni girone nel giorno scelto. Toccando una squadra vedi la sua stagione e puoi iniziare a seguirla.
 - **Cosa viene dopo:** appena finisce il girone, l'app dice se la squadra va ai playoff o ai playout, contro chi e in che data secondo il regolamento, anche prima del calendario ufficiale. A stagione finita c'è il riepilogo completo.
 - **Fasi finali:** in Classifica, come funzionano playoff e playout, tutte le sfide, chi sale e chi scende. Ogni partita dice che fase è e cosa succede a chi vince o perde. Le regole del 2026 sono in `rules.js`, copiate dal regolamento FIBS.
+- **Riepilogo della stagione:** a stagione finita rivedi il cammino della tua squadra e, scegliendo Tutta Italia, le sfide, le promozioni e le retrocessioni di ogni serie.
 - **Avvisi:** promemoria il giorno prima, risultati e cambi di programma, anche come notifiche sul telefono.
 - **Opzioni:** squadra, lingua (italiano o inglese), tema (sistema, chiaro o scuro) e loghi.
 

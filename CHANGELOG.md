@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.13.1 - 2026-12-30
+- App icon: the home plate sits slightly lower, so it looks centred in the round icon. Shape and colours are the same
+- The one-colour icon now has the same size and position as the coloured one
+
+## 0.13.0 - 2026-12-30
+- Fixed: a game played right after another now names the right one, for example "after game 2" for game 3 of a final
+- Same order everywhere: how it works, the rounds from first to last, then who won, went up or went down
+- Same order on the first screen, in Games and on a team's page: games to come, then results with the latest first
+- One name for the playoffs page wherever it is linked
+- The season recap opens on your team and can switch to all of Italy, league by league, with every series and who went up or down
+- Once a league is over, its playoffs page shows only who won, went up or went down, with a link to the recap
+
 ## 0.12.0 - 2026-12-30
 - The next opponent is named only when it is certain. Until then the app says which games of the other group are still to be played
 - When the opponent becomes known the first screen and an alert explain how that team got there
