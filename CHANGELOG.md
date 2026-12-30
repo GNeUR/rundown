@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.0 - 2026-12-30
+- All four leagues work offline after the first opening, not only the one of your team
+- A new version no longer reloads the page while you are using it. It starts when you leave the app, or from the Update button
+- Security: the page tells the browser which sites it may load content from, and everything else is blocked
+- iPhone: proper icon on the Home Screen
+- Fixed: the circle shown when a club logo does not load was smaller than the others
+- Settings: the license now reads "GPL-3.0 or later"
+- README rewritten, with a link to the app, how to install it on iPhone and PC, and new screenshots
+
 ## 0.14.0 - 2026-12-30
 - Alerts that arrive at the same moment are now one notification with one sound and a line for each piece of news. Android drops the sound of notifications sent together
 - Fixed: a notification shown again while the old one was still open made no sound, the test one included

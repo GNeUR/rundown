@@ -2,61 +2,79 @@
 
 *[English version](README.en.md)*
 
-Rundown è un'app gratuita per seguire il baseball italiano: quando gioca la tua squadra, dove, e com'è finita.
+**Partite, risultati e classifiche del baseball italiano.**
+Gratuita, senza pubblicità, senza account, senza tracciamento.
 
-> **Prototipo non ufficiale.** Rundown è fatta da semplici appassionati di baseball. Non è un'app della FIBS e non è collegata, approvata o sponsorizzata dalla FIBS, dalla WBSC o dalle società sportive.
+**[Apri Rundown](https://gneur.github.io/rundown/)**
 
-<p>
-<img src="docs/screenshots/team.png" width="230" alt="Prossima partita della squadra, con data, ora e campo">
-<img src="docs/screenshots/results.png" width="230" alt="Risultati di tutto il girone">
-<img src="docs/screenshots/table.png" width="230" alt="Classifica del girone">
-<img src="docs/screenshots/team-dark.png" width="230" alt="La stessa schermata con il tema scuro">
+> **Prototipo.** Rundown funziona già bene, ma è ancora in prova e qualcosa può cambiare.
+
+> **Progetto non ufficiale.** Rundown è fatta da appassionati. Non è collegata, approvata o sponsorizzata dalla FIBS, dalla WBSC o dalle società sportive.
+
+<p align="center">
+  <img src="docs/screenshots/team.png" width="200" alt="La prossima partita della squadra scelta, con data, ora e campo">
+  <img src="docs/screenshots/results.png" width="200" alt="I risultati di un girone">
+  <img src="docs/screenshots/table.png" width="200" alt="La classifica di un girone">
+  <img src="docs/screenshots/team-dark.png" width="200" alt="La prossima partita con il tema scuro">
 </p>
+<p align="center"><sub>Le immagini mostrano la stagione 2026, con una squadra scelta come esempio.</sub></p>
 
-## Cosa contiene il prototipo
+## Cosa fa
 
-Il prototipo ripercorre la stagione **2026** di tutta Italia: **Serie A Gold, Serie A Silver, Serie B e Serie C**, con tutti i 19 gironi e le fasi finali. La stagione è finita: con le frecce in alto si avanza giorno per giorno, come se fosse in corso. Non mostra partite attuali.
+Il prototipo ripercorre la stagione **2026** di **Serie A Gold, Serie A Silver, Serie B e Serie C**, con tutti i 19 gironi e le fasi finali. La stagione è finita, e con le frecce in alto la rivedi giorno per giorno come se fosse in corso. Non mostra partite attuali.
 
-## Come funziona
+- **Squadra.** Vedi la prossima partita della tua squadra con data, ora e campo, poi gli ultimi risultati e la classifica. Puoi aprire le indicazioni stradali e aggiungere la partita al calendario. Quando il girone finisce, l'app ti dice cosa succede dopo.
+- **Partite.** Trovi quelle in programma e i risultati, della tua squadra o di qualsiasi serie e girone. Tocca una partita per vedere i precedenti in stagione.
+- **Classifica.** Guardi ogni girone nel giorno scelto. Tocca una squadra per vedere la sua stagione e iniziare a seguirla.
+- **Fasi finali.** Dentro Classifica trovi come funzionano playoff e playout, tutte le sfide, chi sale e chi scende. A stagione finita c'è il riepilogo della tua squadra e di tutta Italia.
+- **Avvisi.** Ricevi un promemoria il giorno prima della partita, i risultati e i cambi di programma, anche come notifiche sul telefono.
+- **Opzioni.** Scegli squadra, lingua italiana o inglese, tema chiaro, scuro o di sistema, e se mostrare i loghi.
 
-- **Prima apertura:** scegli la tua squadra, cercandola per nome oppure per serie e girone.
-- **Squadra:** la prossima partita con data, ora e campo, le indicazioni stradali, l'aggiunta al calendario, gli ultimi risultati della tua squadra e la classifica del girone.
-- **Partite:** quelle in programma e i risultati, della tua squadra o di qualsiasi serie e girone. Toccando una partita vedi i precedenti in stagione.
-- **Classifica:** la situazione di ogni girone nel giorno scelto. Toccando una squadra vedi la sua stagione e puoi iniziare a seguirla.
-- **Cosa viene dopo:** appena finisce il girone, l'app dice se la squadra va ai playoff o ai playout, contro chi e in che data secondo il regolamento, anche prima del calendario ufficiale. A stagione finita c'è il riepilogo completo.
-- **Fasi finali:** in Classifica, come funzionano playoff e playout, tutte le sfide, chi sale e chi scende. Ogni partita dice che fase è e cosa succede a chi vince o perde. Le regole del 2026 sono in `rules.js`, copiate dal regolamento FIBS.
-- **Riepilogo della stagione:** a stagione finita rivedi il cammino della tua squadra e, scegliendo Tutta Italia, le sfide, le promozioni e le retrocessioni di ogni serie.
-- **Avvisi:** promemoria il giorno prima, risultati e cambi di programma, anche come notifiche sul telefono. Le novità che arrivano insieme stanno in una sola notifica.
-- **Opzioni:** squadra, lingua (italiano o inglese), tema (sistema, chiaro o scuro) e loghi.
+## Installazione
 
-Dopo la prima apertura la serie della tua squadra si vede anche senza connessione.
+- **Android, con Chrome.** Apri la pagina dell'app, tocca **⋮** e scegli **Installa app** o **Aggiungi a schermata Home**.
+- **iPhone, con Safari.** Apri la pagina dell'app, tocca **Condividi** e scegli **Aggiungi alla schermata Home**.
+- **PC, con Chrome o Edge.** Fai clic sull'icona di installazione nella barra degli indirizzi.
 
-## Installazione su Android
+La prima volta serve la connessione. Poi Rundown funziona anche offline.
 
-1. Apri la pagina dell'app con Chrome.
-2. Nel menu ⋮ scegli **Aggiungi a schermata Home**, poi **Installa**.
-3. Per le notifiche, apri **Avvisi** e tocca **Attiva le notifiche**.
+Per ricevere le notifiche apri **Avvisi** e tocca **Attiva le notifiche**.
 
 ## Privacy
 
-- Nessun account, nessuna pubblicità, nessuna statistica d'uso, nessun cookie.
-- Squadra, lingua e altre preferenze restano sul tuo dispositivo e non vengono inviate a nessuno.
-- Le notifiche sono create dal telefono: nessun server conserva un identificativo del dispositivo.
-- I loghi delle squadre vengono scaricati da `static.wbsc.org`. Come per ogni immagine sul web, quel sito vede l'indirizzo IP di chi la scarica. Puoi spegnerli nelle opzioni.
-- "Portami lì" e "Aggiungi al calendario" aprono Google Maps e Google Calendar solo quando li tocchi, inviando a Google i dati della partita.
-- Chi ospita la pagina (per esempio GitHub Pages) può registrare gli indirizzi IP dei visitatori, come ogni sito web.
+- Nessun account, nessuna pubblicità, nessuna statistica d'uso, nessun tracciamento, nessun cookie.
+- Dati e impostazioni restano sul tuo dispositivo e non vengono inviati a nessuno.
+- Se cancelli i dati del browser per questo sito, si cancellano anche questi.
+- `static.wbsc.org` viene contattato per scaricare i loghi delle squadre e vede il tuo indirizzo IP, come ogni sito web. Puoi spegnerlo nelle opzioni.
+- **Portami lì** e **Aggiungi al calendario** aprono Google Maps e Google Calendar solo quando li tocchi, e passano a Google i dati della partita.
+- Le notifiche le crea il tuo dispositivo, senza passare da un server.
+- Il servizio che ospita la pagina, GitHub Pages, registra gli indirizzi IP dei visitatori per sicurezza.
 
 ## Dati
 
-Calendario e risultati provengono da [fibs.it](https://www.fibs.it). La classifica finale è quella ufficiale; quelle dei giorni precedenti sono ricostruite dai risultati solo per questa simulazione, perché la FIBS pubblica solo la classifica attuale.
+Calendari, risultati e classifiche finali vengono da [fibs.it](https://www.fibs.it). Le classifiche dei giorni precedenti sono ricostruite dai risultati solo per questa simulazione, perché la FIBS pubblica soltanto quella attuale. Le regole delle fasi finali vengono dal regolamento FIBS del 2026.
 
-I dati possono contenere errori o non essere aggiornati. **Fa sempre fede il sito della FIBS**: controllalo prima di metterti in viaggio.
+I dati possono contenere errori o non essere aggiornati. **Fa sempre fede il sito della FIBS**, quindi controllalo prima di metterti in viaggio.
 
-## Licenze e marchi
+## Crediti
 
-- **Codice:** Copyright (C) 2026 GNeUR, licenza [GNU GPL versione 3 o successiva](LICENSE). Il programma è distribuito senza alcuna garanzia.
-- **Dati delle partite:** fonte FIBS, licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it), uso non commerciale. Dettagli e modifiche in [data/LICENSE.txt](data/LICENSE.txt).
-- **Caratteri:** Figtree e Big Shoulders, SIL Open Font License (testi nella cartella `fonts`).
-- **Nomi e loghi** di FIBS, WBSC e società appartengono ai rispettivi proprietari. Servono solo a riconoscere le squadre e non sono inclusi nei file del progetto.
+- Dati delle partite della [FIBS](https://www.fibs.it), licenza [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it), solo per uso non commerciale. Le modifiche fatte sono descritte in [data/LICENSE.txt](data/LICENSE.txt).
+- [Figtree](https://github.com/erikdkennedy/figtree) di The Figtree Project Authors, [SIL Open Font License](fonts/OFL-Figtree.txt).
+- [Big Shoulders](https://github.com/xotypeco/big_shoulders) di The Big Shoulders Project Authors, [SIL Open Font License](fonts/OFL-BigShoulders.txt).
+- Nomi e loghi di FIBS, WBSC e società appartengono ai rispettivi proprietari e servono solo a riconoscerli. I loghi non sono inclusi nei file del progetto.
 
-Se rappresenti una società o la federazione e vuoi una correzione o la rimozione di un contenuto, apri una segnalazione nella sezione **Issues**.
+## Problemi e correzioni
+
+Apri una segnalazione nella sezione **Issues**. Per un problema di sicurezza usa invece **Report a vulnerability** nella scheda **Security**.
+
+Anche le società e la federazione possono chiedere così una correzione o la rimozione di un contenuto.
+
+## Licenza
+
+Copyright (C) 2026 GNeUR
+
+Rundown è software libero, distribuito con la [GNU General Public License](LICENSE) versione 3 o, a tua scelta, successiva. Non ha alcuna garanzia. I materiali di terzi mantengono la loro licenza.
+
+## Altre app di GNeUR
+
+[KLAIM](https://github.com/GNeUR/klaim), [Embr](https://github.com/GNeUR/embr)

@@ -7,7 +7,7 @@
 {
 const L = Logic, $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const VERSION = '0.14.0';
+const VERSION = '0.15.0';
 
 const TXT = {
   it: { home: 'Squadra', yearOver: y => `Stagione ${y} finita`, seeYou: y => `Ci vediamo nel ${y}! Siamo in attesa del calendario FIBS, quando esce lo trovi qui.`, goesOn: l => `La ${l} però non è finita e ci sono ancora sfide da seguire.`, recapLink: y => `Rivedi tutta la stagione ${y}`, recap: y => `Riepilogo ${y}`, recapTeam: 'La tua stagione', recapOpen: l => `La ${l} è ancora in corso. Qui trovi quello che è già successo.`, back: 'Indietro', recapLeague: l => `Com’è finita la ${l}`,
@@ -42,7 +42,7 @@ const lost = new Set(); // logos that did not load: show the plate with the code
 const logo = (x, me, s = 40) => prefs.logos && x.logo && !lost.has(x.logo) ? `<img class="logo" data-code="${esc(x.code)}" ${me ? 'data-me' : ''} src="${esc(x.logo)}" alt="" width="${s}" height="${s}" loading="lazy" referrerpolicy="no-referrer">` : plate(x.code, me, s);
 const isMine = k => comp === my && k === prefs.team;
 const badge = (k, s = 40) => logo(comp.teams[k], isMine(k), s);
-document.addEventListener('error', e => { const d = e.target.dataset; if (!d?.code) return; lost.add(e.target.getAttribute('src')); e.target.outerHTML = plate(d.code, 'me' in d, e.target.width); }, true);
+document.addEventListener('error', e => { const d = e.target.dataset; if (!d?.code) return; lost.add(e.target.getAttribute('src')); e.target.outerHTML = plate(d.code, 'me' in d, +e.target.getAttribute('width')); }, true);
 
 const store = { get: k => { try { return JSON.parse(localStorage.getItem('rundown.' + k) ?? localStorage.getItem('casabase.' + k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('rundown.' + k, JSON.stringify(v)); } catch { /* storage off */ } } };
 const prefs = Object.assign({ league: null, team: null, lang: (navigator.language || 'it').startsWith('it') ? 'it' : 'en', notify: false, theme: 'system', logos: true }, store.get('prefs'));
@@ -243,7 +243,7 @@ const views = {
     return page(`<p class="lead">${esc(team(prefs.team).short)}</p>`, state === 'off' ? phone + feed : feed + phone);
   },
   settings() {
-    return page('', `<section><h2>${t().myTeam}</h2><button class="pick" data-act="team">${badge(prefs.team)}<span>${esc(team(prefs.team).short)}<small>${esc(where(my, prefs.team))}</small></span><i>${t().change}</i></button></section><section><h2>${t().lang}</h2><div class="seg">${[['it', 'Italiano'], ['en', 'English']].map(([k, n]) => `<button data-lang="${k}" aria-pressed="${prefs.lang === k}">${n}</button>`).join('')}</div></section><section><h2>${t().theme}</h2><div class="seg">${['system', 'light', 'dark'].map(k => `<button data-theme-pick="${k}" aria-pressed="${prefs.theme === k}">${t()[k]}</button>`).join('')}</div></section><section><label class="row"><span>${t().logos}</span><input type="checkbox" role="switch" id="logos" ${prefs.logos ? 'checked' : ''}></label><p class="soft small">${t().logosT}</p></section><section><h2>${t().about}</h2><p>${t().aboutT}</p><p style="margin-top:12px"><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(comp.source)}calendars">${t().site}</a></p><p class="soft small" style="margin-top:10px">${t().src} ${esc(fmt(comp.updated, { day: 'numeric', month: 'long', year: 'numeric' }))}. GNeUR, GPL-3.0.</p><div id="ver" class="ver soft small">${versionLine()}</div></section>`);
+    return page('', `<section><h2>${t().myTeam}</h2><button class="pick" data-act="team">${badge(prefs.team)}<span>${esc(team(prefs.team).short)}<small>${esc(where(my, prefs.team))}</small></span><i>${t().change}</i></button></section><section><h2>${t().lang}</h2><div class="seg">${[['it', 'Italiano'], ['en', 'English']].map(([k, n]) => `<button data-lang="${k}" aria-pressed="${prefs.lang === k}">${n}</button>`).join('')}</div></section><section><h2>${t().theme}</h2><div class="seg">${['system', 'light', 'dark'].map(k => `<button data-theme-pick="${k}" aria-pressed="${prefs.theme === k}">${t()[k]}</button>`).join('')}</div></section><section><label class="row"><span>${t().logos}</span><input type="checkbox" role="switch" id="logos" ${prefs.logos ? 'checked' : ''}></label><p class="soft small">${t().logosT}</p></section><section><h2>${t().about}</h2><p>${t().aboutT}</p><p style="margin-top:12px"><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(comp.source)}calendars">${t().site}</a></p><p class="soft small" style="margin-top:10px">${t().src} ${esc(fmt(comp.updated, { day: 'numeric', month: 'long', year: 'numeric' }))}. GNeUR, GPL-3.0 or later.</p><div id="ver" class="ver soft small">${versionLine()}</div></section>`);
   }
 };
 // Compares this copy with the version number published next to the app.
@@ -350,6 +350,8 @@ function step(n) {
   const from = today; today = L.addDays(today, n); store.set('day', today); draw(true);
   if (n > 0) announce(L.notices(my, L.seasonAt(my, today, true), prefs.team, today, true).filter(x => x.day > from && wanted(x)));
 }
+// Asks for every league once, so the offline copy has them all.
+const keepAll = () => index.competitions.forEach(c => fetch(c.file).catch(() => {}));
 async function startBackground() {
   bg = false;
   try {
@@ -420,12 +422,15 @@ document.addEventListener('change', async e => {
   } else welcome();
   document.fonts?.ready.then(fit); addEventListener('resize', fit);
   try {
-    const sw = navigator.serviceWorker, updating = !!sw.controller; let done = false;
-    sw.addEventListener('controllerchange', () => { if (updating && !done) { done = true; location.reload(); } });
+    const sw = navigator.serviceWorker, updating = !!sw.controller; let fresh = false, busy = false;
+    // A new version starts by itself, but never while someone is using the page: then it waits until the app is left, with nothing open.
+    const restart = () => { if (fresh && (!busy || document.hidden) && !$('sheet').open && !$('q')?.value) { fresh = false; location.reload(); } };
+    for (const k of ['pointerdown', 'keydown', 'wheel']) addEventListener(k, () => { busy = true; }, { passive: true, capture: true });
+    sw.addEventListener('controllerchange', () => { keepAll(); if (updating) { fresh = true; restart(); } });
     await sw.register('sw.js', { updateViaCache: 'none' });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) return; reg?.update().catch(() => {}); if (tab === 'settings') checkVersion(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) return restart(); reg?.update().catch(() => {}); if (tab === 'settings') checkVersion(); });
     reg = await navigator.serviceWorker.ready;
-    if (my) fetch(entry(prefs.league).file).catch(() => {}); // keeps your league on the phone for when there is no connection
+    if (sw.controller) keepAll();
     if (prefs.notify) { await startBackground(); if (!replay) reg.active.postMessage('check'); }
     if (my && tab === 'news') draw(true);
   } catch { /* preview without a service worker */ }
