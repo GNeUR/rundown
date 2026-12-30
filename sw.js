@@ -5,7 +5,7 @@
    See the LICENSE file or <https://www.gnu.org/licenses/>.
    SPDX-License-Identifier: GPL-3.0-or-later */
 importScripts('rules.js', 'logic.js');
-const VERSION = '0.13.1', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
+const VERSION = '0.14.0', SHELL = 'rundown-' + VERSION, STATE = 'rundown-state';
 const FILES = ['./', 'index.html', 'style.css', 'rules.js', 'logic.js', 'app.js', 'manifest.webmanifest', 'data/index.json',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2', 'fonts/big-shoulders-display-latin-900-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/badge.png'];
@@ -62,16 +62,19 @@ async function check() {
     if (!comp || !comp.teams[prefs.team]) continue;
     const games = Logic.seasonAt(comp, today, false), old = seen[comp.id] || { ids: [], games: {} };
     const list = Logic.notices(comp, games, prefs.team, today, false, old.games).filter(n => prefs.kinds[Logic.wantedKind(n.kind)] && !old.ids.includes(n.id));
-    for (const n of list) {
-      const t = Logic.noticeText(n, comp, prefs.team, prefs.lang);
-      await self.registration.showNotification(t.title, { body: t.body, tag: n.id, icon: 'icons/icon-192.png', badge: 'icons/badge.png', lang: prefs.lang });
+    const t = Logic.bundle(list, comp, prefs.team, prefs.lang); // one notification, with one sound, for everything found in this check
+    if (t) {
+      await self.registration.showNotification(t.title, { body: t.body, tag: t.tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge.png', lang: prefs.lang });
     }
     seen[comp.id] = { ids: [...old.ids, ...list.map(n => n.id)].slice(-300), games: Logic.stamps(games) };
   }
   await save('seen', seen);
 }
-self.addEventListener('periodicsync', e => { if (e.tag === 'check-games') e.waitUntil(check()); });
-self.addEventListener('message', e => { if (e.data === 'check') e.waitUntil(check()); });
+// One check at a time: two together would both announce the same news.
+let running = Promise.resolve();
+const checkOnce = () => running = running.then(check, check);
+self.addEventListener('periodicsync', e => { if (e.tag === 'check-games') e.waitUntil(checkOnce()); });
+self.addEventListener('message', e => { if (e.data === 'check') e.waitUntil(checkOnce()); });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil((async () => {

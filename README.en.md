@@ -20,13 +20,13 @@ It replays the **2026** season of the whole country: **Serie A Gold, Serie A Sil
 ## How it works
 
 - **First opening:** choose your team by name, or by league and group.
-- **Team:** next game with date, time and field, directions, calendar, last result and latest round.
+- **Team:** next game with date, time and field, directions, calendar, your team's latest results and the group table.
 - **Games:** upcoming games and results, for your team or any league and group. Tap a game for earlier meetings.
 - **Table:** any group on the chosen day. Tap a team to see its season and follow it.
 - **What comes next:** as soon as the group is over, the app says whether the team goes to the promotion or relegation playoffs, against whom and on what date by the rules, even before the official schedule. Once the season is over there is a full recap.
 - **Playoffs:** in Table, how promotion and relegation playoffs work, all the series, who goes up and who goes down. Every game says its stage and what happens to who wins or loses. The 2026 rules are in `rules.js`, copied from the FIBS rules.
 - **Season recap:** once the season is over, look back at your team, or pick All of Italy to see the series, promotions and relegations of every league.
-- **Alerts:** a reminder the day before, results and schedule changes, also as phone notifications.
+- **Alerts:** a reminder the day before, results and schedule changes, also as phone notifications. News that arrives together comes in a single notification.
 - **Settings:** team, language (Italian or English), theme (system, light or dark) and club logos.
 
 After the first visit, your team's league also works offline. To install it on Android, open the page in Chrome and choose **Add to Home screen**, then **Install**.

@@ -274,5 +274,48 @@
     return { title: vs, body: `${pre}${when.replace(/^./, c => c.toUpperCase())}${hour}. ${place}` };
   }
 
-  root.Logic = { timeText, seasonOver, planned, planDate, slotName, outlookText, rivalInfo, rivalText, finished, onDay, untilDay, dayName, inOpen: (comp, games, id) => games.filter(inGroup(comp, id)).filter(g => g.status === 'scheduled' && !g.idle), TOWARDS, wantedKind: k => k === 'cancelled' ? 'moved' : k === 'next' ? 'soon' : k, rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
+  // Notices that arrive at the same moment become one, with a title that sums them up and one line each. Phones drop the sound of
+  // notifications sent together, so a separate one for each would go unheard.
+  const COUNT = { it: ['', 'una', 'due', 'tre', 'quattro', 'cinque', 'sei'], en: ['', 'one', 'two', 'three', 'four', 'five', 'six'] };
+  function bundle(list, comp, team, lang) {
+    if (!list.length) return null;
+    // A game that changed or is off already says so, and its reminder would only repeat or contradict it.
+    const all = list.filter(n => n.kind !== 'soon' || !list.some(m => ['moved', 'cancelled'].includes(m.kind) && m.game.id === n.game.id)), tag = all.map(n => n.id).sort().join('|');
+    if (all.length === 1) return { ...noticeText(all[0], comp, team, lang), tag };
+    const it = lang === 'it', T = k => comp.teams[k].short, me = T(team), order = ['result', 'cancelled', 'moved', 'next', 'soon'];
+    const count = n => COUNT[lang][n] || String(n), cap = s => s.replace(/^./, c => c.toUpperCase()), and = x => x.length < 2 ? x.join('') : x.slice(0, -1).join(', ') + (it ? ' e ' : ' and ') + x.at(-1);
+    const when = g => new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(ms(g.date)));
+    const vs = g => `${T(g.away)} @ ${T(g.home)}`, pre = (g, nos) => g.phase === 'regular' ? '' : `${STAGE[lang][g.phase]}, ${it ? (nos.length > 1 ? 'gare' : 'gara') : nos.length > 1 ? 'games' : 'game'} ${and(nos)}. `;
+    const sorted = [...all].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || (a.game?.date || '').localeCompare(b.game?.date || '') || (a.game?.time || '99').localeCompare(b.game?.time || '99') || (a.game?.id || '').localeCompare(b.game?.id || ''));
+    const lines = [], same = new Map(); // two games between the same teams on the same day share one line
+    for (const n of sorted) {
+      const g = n.game;
+      if (n.kind === 'soon' || n.kind === 'cancelled') {
+        const key = [n.kind, g.phase, vs(g), g.date, ...(n.kind === 'soon' ? [g.venue] : [g.status, g.note?.[lang]])].join('|');
+        if (same.has(key)) same.get(key).push(g); else { same.set(key, [g]); lines.push({ kind: n.kind, gs: same.get(key) }); }
+      } else if (n.kind === 'result' || n.kind === 'moved') lines.push(noticeText(n, comp, team, lang).body);
+      else { const x = noticeText(n, comp, team, lang); lines.push(`${x.title}. ${x.body}`); }
+    }
+    const off = gs => {
+      const g = gs[0], n = gs.length, late = g.status === 'postponed', day = `${vs(g)} ${it ? 'di' : 'on'} ${when(g)}`;
+      const what = it ? (n > 1 ? `Le ${count(n)} partite ${day} ${late ? 'sono state rinviate' : 'non sono state giocate'}` : `${day} ${late ? 'è stata rinviata' : 'non è stata giocata'}`)
+        : n > 1 ? `The ${count(n)} games ${day} were ${late ? 'postponed' : 'not played'}` : `${day} was ${late ? 'postponed' : 'not played'}`;
+      return pre(g, gs.map(x => x.no)) + what + (g.note ? ` (${n > 1 ? g.note[lang].replace('non più necessaria', 'non più necessarie') : g.note[lang]})` : '');
+    };
+    const text = gs => {
+      const g = gs[0], hours = gs.filter(x => x.time || x.after).map(x => x.time ? (it ? `alle ${x.time}` : `at ${x.time}`) : timeText(x, lang));
+      return `${pre(g, gs.map(x => x.no))}${vs(g)}, ${when(g)}${g.time || g.after ? ' ' + and(hours) : ', ' + timeText(g, lang)}. ${placeText(comp.venues[g.venue])}`;
+    };
+    const kinds = new Set(all.map(n => n.kind)), res = all.map(n => n.kind === 'result' ? outcome(n.game, team) : ''), won = res.filter(r => r === 'W').length, lost = res.filter(r => r === 'L').length;
+    const title = kinds.size > 1 ? (it ? `${cap(count(all.length))} novità per ${me}` : `${cap(count(all.length))} updates for ${me}`)
+      : kinds.has('soon') ? (it ? `${cap(count(all.length))} partite in arrivo per ${me}` : `${cap(count(all.length))} games coming up for ${me}`)
+        : !kinds.has('result') ? (it ? `${cap(count(all.length))} cambi di programma per ${me}` : `${cap(count(all.length))} schedule changes for ${me}`)
+          : won === all.length ? (it ? `${cap(count(won))} vittorie per ${me}!` : `${cap(count(won))} wins for ${me}!`)
+            : lost === all.length ? (it ? `${cap(count(lost))} sconfitte per ${me}` : `${cap(count(lost))} losses for ${me}`)
+              : won === 1 && lost === 1 && all.length === 2 ? (it ? `Una vittoria e una sconfitta per ${me}` : `A win and a loss for ${me}`)
+                : (it ? `${cap(count(all.length))} risultati per ${me}` : `${cap(count(all.length))} results for ${me}`);
+    return { title, body: lines.map(x => typeof x === 'string' ? x : x.kind === 'soon' ? text(x.gs) : off(x.gs)).join('\n'), tag };
+  }
+
+  root.Logic = { bundle, timeText, seasonOver, planned, planDate, slotName, outlookText, rivalInfo, rivalText, finished, onDay, untilDay, dayName, inOpen: (comp, games, id) => games.filter(inGroup(comp, id)).filter(g => g.status === 'scheduled' && !g.idle), TOWARDS, wantedKind: k => k === 'cancelled' ? 'moved' : k === 'next' ? 'soon' : k, rules, seriesOf, ifNeeded, nextRivals, fate, stage, STAGE, addDays, daysBetween, localToday, seasonAt, inGroup, teamGames, nextGame, lastGame, outcome, standings, notices, noticeText, placeText, stamps, has };
 })(typeof self !== 'undefined' ? self : globalThis);

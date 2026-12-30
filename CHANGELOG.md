@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0 - 2026-12-30
+- Alerts that arrive at the same moment are now one notification with one sound and a line for each piece of news. Android drops the sound of notifications sent together
+- Fixed: a notification shown again while the old one was still open made no sound, the test one included
+- Team: the latest results show only your team. The rest of the group is in Games, one tap away
+- Games: when nothing is scheduled there is one sentence and a link to Team, instead of the whole explanation again
+- Table: how the playoffs work is explained only in the Playoffs page
+
 ## 0.13.1 - 2026-12-30
 - App icon: the home plate sits slightly lower, so it looks centred in the round icon. Shape and colours are the same
 - The one-colour icon now has the same size and position as the coloured one
