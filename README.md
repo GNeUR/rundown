@@ -2,7 +2,7 @@
 
 *[English version](README.en.md)*
 
-**Partite, risultati e classifiche del baseball italiano.**
+**Segui partite, risultati e classifiche del baseball italiano.**
 Gratuita, senza pubblicità, senza account, senza tracciamento.
 
 **[Apri Rundown](https://gneur.github.io/rundown/)**
@@ -65,7 +65,7 @@ I dati possono contenere errori o non essere aggiornati. **Fa sempre fede il sit
 
 ## Problemi e correzioni
 
-Apri una segnalazione nella sezione **Issues**. Per un problema di sicurezza usa invece **Report a vulnerability** nella scheda **Security**.
+Apri una segnalazione nella sezione **Issues**. Per un problema di sicurezza usa invece **Report a vulnerability** nella scheda **Security and quality**.
 
 Anche le società e la federazione possono chiedere così una correzione o la rimozione di un contenuto.
 

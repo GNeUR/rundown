@@ -65,7 +65,7 @@ The data may contain errors or be out of date. **The FIBS site is always the ref
 
 ## Problems and corrections
 
-Open an issue in the **Issues** section. For a security problem, use **Report a vulnerability** in the **Security** tab instead.
+Open an issue in the **Issues** section. For a security problem, use **Report a vulnerability** in the **Security and quality** tab instead.
 
 Clubs and the federation can ask for a correction or a removal the same way.
 

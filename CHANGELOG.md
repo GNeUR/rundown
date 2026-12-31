@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1 - 2026-12-31
+- Settings: the license is one short line next to the version, in Italian and in English
+- README: right name for the GitHub tab where security problems are reported
+
 ## 0.15.0 - 2026-12-30
 - All four leagues work offline after the first opening, not only the one of your team
 - A new version no longer reloads the page while you are using it. It starts when you leave the app, or from the Update button
